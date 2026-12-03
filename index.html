@@ -4,196 +4,325 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>April Zhang</title>
-<meta name="description" content="April Zhang: CS + Math & Financial Engineering student at WashU. Applied AI, human-centered systems, and classical violin.">
-<meta name="theme-color" content="#0E5E63">
+<meta name="description" content="April Zhang: CS + Math & Financial Engineering student at WashU. Applied AI, human-centered systems, classical violin, and too many books.">
+<meta name="theme-color" content="#1E9A9A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="April Zhang">
-<meta property="og:description" content="April Zhang: CS + Math & Financial Engineering student at WashU. Applied AI, human-centered systems, and classical violin.">
+<meta property="og:description" content="CS + Math & Financial Engineering at WashU. Applied AI, violin, and too many books.">
 <meta property="og:url" content="https://a-zhang0.github.io/">
 <meta property="og:image" content="https://a-zhang0.github.io/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Glass+Antiqua&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Share+Tech+Mono&family=VT323&family=Shadows+Into+Light+Two&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Glass+Antiqua&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=VT323&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<div class="ribbon" aria-hidden="true"></div>
 
-<nav class="site-nav">
-  <div class="container">
-    <a href="index.html" class="wordmark">April Zhang<span class="dot">.</span></a>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
+<main class="desktop" id="desktop">
+  <h1 class="sr-only">April Zhang</h1>
+
+  <!-- ===== Desktop icons ===== -->
+  <nav class="icons" aria-label="Desktop">
+    <button class="icon" data-open="welcome" type="button">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="8" width="44" height="48" rx="6" fill="#FBF3E4" stroke="#6B4226" stroke-width="3"/><circle cx="32" cy="27" r="9" fill="#9FDAD3" stroke="#6B4226" stroke-width="3"/><path d="M18 50c2-8 8-12 14-12s12 4 14 12" fill="#1E9A9A" stroke="#6B4226" stroke-width="3"/></svg>
+      <span>hello!</span>
     </button>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-  </div>
-</nav>
+    <button class="icon" data-open="projects" type="button">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18a5 5 0 0 1 5-5h14l6 6h22a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z" fill="#1E9A9A" stroke="#6B4226" stroke-width="3"/><path d="M6 26h52" stroke="#6B4226" stroke-width="3"/><circle cx="20" cy="40" r="3" fill="#FBF3E4"/><circle cx="32" cy="40" r="3" fill="#FBF3E4"/><circle cx="44" cy="40" r="3" fill="#FBF3E4"/></svg>
+      <span>projects</span>
+    </button>
+    <button class="icon" data-open="about" type="button">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="40" height="52" rx="4" fill="#FBF3E4" stroke="#6B4226" stroke-width="3"/><path d="M20 20h24M20 29h24M20 38h16" stroke="#1E9A9A" stroke-width="3" stroke-linecap="round"/><path d="M40 46l4 4 8-10" stroke="#A8714B" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <span>about_me.txt</span>
+    </button>
+    <button class="icon" data-open="books" type="button">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="10" height="40" rx="2" fill="#1E9A9A" stroke="#6B4226" stroke-width="3"/><rect x="20" y="10" width="10" height="44" rx="2" fill="#A8714B" stroke="#6B4226" stroke-width="3"/><rect x="33" y="16" width="10" height="38" rx="2" fill="#F4C95D" stroke="#6B4226" stroke-width="3" transform="rotate(-10 38 35)"/><path d="M4 56h56" stroke="#6B4226" stroke-width="4" stroke-linecap="round"/></svg>
+      <span>bookshelf</span>
+    </button>
+    <button class="icon" data-open="violin" type="button">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6v14" stroke="#6B4226" stroke-width="4" stroke-linecap="round"/><path d="M32 20c-9 0-12 6-9 12-5 3-6 12 0 18 5 5 13 5 18 0 6-6 5-15 0-18 3-6 0-12-9-12z" fill="#A8714B" stroke="#6B4226" stroke-width="3"/><path d="M27 36c0 2 2 3 2 5M37 36c0 2-2 3-2 5" stroke="#6B4226" stroke-width="2" fill="none"/><path d="M30 22v30M34 22v30" stroke="#FBF3E4" stroke-width="1.5"/></svg>
+      <span>violin.exe</span>
+    </button>
+    <button class="icon" data-open="kmeans" type="button">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="52" height="46" rx="6" fill="#FBF3E4" stroke="#6B4226" stroke-width="3"/><g fill="#1E9A9A"><circle cx="18" cy="22" r="3"/><circle cx="23" cy="28" r="3"/><circle cx="16" cy="30" r="3"/></g><g fill="#A8714B"><circle cx="42" cy="20" r="3"/><circle cx="47" cy="26" r="3"/><circle cx="40" cy="27" r="3"/></g><g fill="#E0A93B"><circle cx="30" cy="42" r="3"/><circle cx="36" cy="45" r="3"/><circle cx="28" cy="47" r="3"/></g></svg>
+      <span>kmeans.exe</span>
+    </button>
+    <button class="icon" data-open="contact" type="button">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="5" fill="#FBF3E4" stroke="#6B4226" stroke-width="3"/><path d="M8 17l24 18 24-18" fill="none" stroke="#6B4226" stroke-width="3"/><circle cx="50" cy="16" r="8" fill="#1E9A9A" stroke="#6B4226" stroke-width="3"/><path d="M47 16h6" stroke="#FBF3E4" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>mail</span>
+    </button>
+    <a class="icon" href="resume.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h26l12 12v40H14z" fill="#FBF3E4" stroke="#6B4226" stroke-width="3" stroke-linejoin="round"/><path d="M40 6v12h12" fill="#9FDAD3" stroke="#6B4226" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="38" width="22" height="11" rx="3" fill="#A8714B"/><text x="29" y="46.5" font-size="8" font-family="monospace" fill="#FBF3E4" text-anchor="middle">PDF</text></svg>
+      <span>resume.pdf</span>
+    </a>
+  </nav>
 
-<header class="title-spread">
-  <div class="spread">
-    <div class="leaf leaf-left">
-      <figure class="polaroid">
-        <span class="tape" aria-hidden="true"></span>
+  <aside class="sticky" aria-label="Sticky note">
+    <p>fun fact:<br>born in April,<br>named April ✿</p>
+  </aside>
+
+  <!-- ===== Welcome ===== -->
+  <section class="win" id="welcome" data-title="hello!.txt" data-x="34%" data-y="7%" data-w="560" aria-labelledby="welcome-h">
+    <div class="win-body welcome">
+      <div class="frame">
         <img src="assets/headshot.jpg" width="700" height="788" alt="April Zhang smiling under the archways of WashU's Danforth Campus.">
-        <figcaption>me, under the arches</figcaption>
-      </figure>
-      <p class="margin-note note-photo" aria-hidden="true">← born in April, named April</p>
-      <div class="ex-libris" aria-hidden="true">
-        <span>ex libris</span>
-        <strong>A.Z.</strong>
-        <span>St. Louis · Boston</span>
+      </div>
+      <div>
+        <p class="sys">~ welcome to april.os ~</p>
+        <h2 id="welcome-h">hi, I&rsquo;m <span class="swash">April</span></h2>
+        <p>I study computer science, math, and financial engineering at <strong>WashU</strong> (class of 2029), and I build applied AI for systems people actually have to use.</p>
+        <p class="small">Off-screen: classical violin, figure skating, and a to-read pile that grows faster than I clear it.</p>
+        <div class="chips">
+          <button type="button" class="pill teal" data-open="projects">see my projects</button>
+          <button type="button" class="pill" data-open="contact">say hi ✉</button>
+        </div>
+        <p class="hint">psst: the icons on the desktop open things. windows drag by their title bars.</p>
       </div>
     </div>
-    <div class="leaf leaf-right">
-      <p class="kicker">A portfolio in several chapters</p>
-      <h1>April <em>Zhang</em></h1>
-      <button class="string" type="button" aria-label="Pluck a violin string (plays a short note)">
-        <svg class="hero-underline" viewBox="0 0 260 14" aria-hidden="true">
-          <path d="M4 7 Q 130 7 256 7" />
-        </svg>
-        <span class="string-hint" aria-hidden="true">pluck me ♪</span>
-      </button>
-      <p class="subtitle">computer science · math · financial engineering<br>Washington University in St. Louis, class of 2029</p>
-      <p class="hero-tagline">
-        I build applied AI for systems people actually have to use. This past summer that meant a RAG
-        pipeline that checks real roads against real regulations; other times it&rsquo;s a trip planner built with a team
-        over one long hackathon weekend.
-      </p>
-      <p class="hero-tagline small">
-        Off-screen: classical violin, figure skating, and a to-read pile that grows faster than I clear it.
-      </p>
-      <div class="hero-actions">
-        <a class="btn filled" href="projects.html">Read the chapters</a>
-        <a class="btn" href="contact.html">Write to me</a>
+  </section>
+
+  <!-- ===== Now reading widget ===== -->
+  <section class="win widget" id="reading" data-title="now_reading" data-x="74%" data-y="9%" data-w="270" aria-label="Now reading">
+    <div class="win-body">
+      <div class="lcd" aria-live="polite">
+        <div class="lcd-top"><span data-p="track">01/03</span><span>♪ reading</span></div>
+        <div class="lcd-title"><span data-p="title">The Count of Monte Cristo</span></div>
+        <div class="lcd-author" data-p="author">Alexandre Dumas</div>
+        <div class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
       </div>
-      <p class="folio">— i —</p>
-    </div>
-    <div class="spread-cover" aria-hidden="true">
-      <div class="cover-inner">
-        <span class="cover-rule"></span>
-        <strong>April Zhang</strong>
-        <em>a portfolio</em>
-        <span class="cover-rule"></span>
+      <div class="controls">
+        <button type="button" data-p="prev" aria-label="Previous book">◀◀</button>
+        <button type="button" data-p="play" aria-label="Play">▶</button>
+        <button type="button" data-p="next" aria-label="Next book">▶▶</button>
       </div>
     </div>
-  </div>
-</header>
+  </section>
 
-<main>
-  <div class="container">
+  <!-- ===== Projects: file explorer ===== -->
+  <section class="win" id="projects" data-title="C:\april\projects" data-x="20%" data-y="12%" data-w="780" hidden aria-label="Projects">
+    <div class="win-body explorer">
+      <div class="toolbar">
+        <span class="sys">7 items</span>
+        <span class="sys">· 3 rulebooks indexed · 77.5% MNIST accuracy · 1 hackathon weekend</span>
+      </div>
+      <div class="ex-grid">
+        <div class="folders" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true">📁 everything</button>
+          <button type="button" data-filter="research" aria-pressed="false">📁 research</button>
+          <button type="button" data-filter="ai" aria-pressed="false">📁 ai &amp; data</button>
+          <button type="button" data-filter="hardware" aria-pressed="false">📁 hardware</button>
+          <button type="button" data-filter="team" aria-pressed="false">📁 team builds</button>
+          <button type="button" data-filter="coursework" aria-pressed="false">📁 coursework</button>
+        </div>
+        <ul class="files" role="listbox" aria-label="Project files">
+          <li><button type="button" role="option" data-file="rag" data-cat="research ai">🛣️ roadway_rag.py</button></li>
+          <li><button type="button" role="option" data-file="devfest" data-cat="team">🧳 devfest_planner.app</button></li>
+          <li><button type="button" role="option" data-file="capacity" data-cat="ai team">🤖 capacity_stl.agent</button></li>
+          <li><button type="button" role="option" data-file="florasense" data-cat="ai team">🌱 florasense.java</button></li>
+          <li><button type="button" role="option" data-file="mnist" data-cat="coursework ai">✏️ kmeans_mnist.m</button></li>
+          <li><button type="button" role="option" data-file="spooling" data-cat="research hardware">🎞️ spooling_station.ino</button></li>
+          <li><button type="button" role="option" data-file="optics" data-cat="coursework">🔍 optics_matrix.m</button></li>
+        </ul>
+        <div class="preview" aria-live="polite">
+          <article data-doc="rag">
+            <h3>Roadway Compliance RAG System</h3>
+            <p class="meta">The Intersection Company &amp; WPI Lab · Summer 2026</p>
+            <p class="tags"><span>Python</span><span>LangChain</span><span>ChromaDB</span><span>Gemini</span></p>
+            <p>A retrieval-augmented pipeline that checks real Massachusetts road segments against pavement-marking and accessibility rules. I filtered the state road inventory to segments with usable width data, embedded three regulation documents (MUTCD, MA-PDDG and PROWAG) into a Chroma store, and had Gemini return a structured JSON verdict citing the exact rule, with &ldquo;Insufficient Data&rdquo; instead of a guess.</p>
+            <p>Then I hardened it on real Lexington segments (clearer edge-line vs. center-line definitions, a fix for silently truncated responses) and stress-tested it with resumable, rate-limited runs. It shipped as a final report and working proof of concept.</p>
+            <p class="links"><a href="https://github.com/A-Zhang0/IntersectionCompanyRAGSystem" target="_blank" rel="noopener">view code ↗</a></p>
+          </article>
+          <article data-doc="devfest" hidden>
+            <h3>DevFest 2026 Itinerary Planner</h3>
+            <p class="meta">DevFest 2026 hackathon · team build</p>
+            <p class="tags"><span>Full-stack</span><span>Trip planning</span><span>Optimization</span></p>
+            <p>A trip-planning app built end to end with a team over one weekend. It generates day-by-day itineraries, lets people plan and adjust trips together, and factors in budget and logistics instead of just listing sights. I worked across the stack, about half frontend and half backend, and we demoed a working version at the end.</p>
+            <p class="links"><a href="https://github.com/ananyaasri783/DevFest-2026-Itinerary-Planner" target="_blank" rel="noopener">view code ↗</a></p>
+          </article>
+          <article data-doc="capacity" hidden>
+            <h3>Capacity STL</h3>
+            <p class="meta">Google Developer Group · Fall 2026 – now</p>
+            <p class="tags"><span>Software engineering</span><span>AI agents</span></p>
+            <p>Software engineering on AI agents with a small GDG team, working with <a href="https://capacity.com/" target="_blank" rel="noopener">Capacity</a>. I picked this up right after wrapping FloraSense.</p>
+          </article>
+          <article data-doc="florasense" hidden>
+            <h3>FloraSense</h3>
+            <p class="meta">Google Developer Group · Jan – Fall 2026</p>
+            <p class="tags"><span>Java</span><span>APIs</span><span>Analytics</span></p>
+            <p>Backend logic and data processing for a company-analytics project, plus a dashboard built to be read at a glance. One view tracked plant-ID success by service: GPT identified correctly 92.5% of the time versus 69.4% for Gemini on the same task.</p>
+          </article>
+          <article data-doc="mnist" hidden>
+            <h3>K-means Clustering on MNIST</h3>
+            <p class="meta">ESE 1050, WashU · with Samantha Nelson · Fall 2025</p>
+            <p class="tags"><span>MATLAB</span><span>Unsupervised learning</span><span>k-means++</span></p>
+            <p>A handwritten-digit classifier built on k-means from scratch, with no built-in clustering allowed. We used k-means++ style seeding for 40 centroids, labeled each cluster by majority vote, and flagged outliers more than two standard deviations from their centroid.</p>
+            <p>The result was 77.5% accuracy on a 200-image test set. Ones and twos were easy; fives and eights got confused the most.</p>
+            <p class="links"><button type="button" class="linkish" data-open="kmeans">open the tiny live demo ↗</button></p>
+          </article>
+          <article data-doc="spooling" hidden>
+            <h3>Automated Thin-Film Spooling Station</h3>
+            <p class="meta">BU GROW, Keith A. Brown Lab · Summer 2024</p>
+            <p class="tags"><span>Arduino</span><span>NEMA 17</span><span>Mechanical design</span></p>
+            <p>An automated station that spools Mylar thin film so it can be spray-coated and optically characterized, part of the lab&rsquo;s larger Elliptical Imaging Station. A NEMA 17 stepper and an Arduino drive it. I presented it at a BU faculty and PhD symposium, with the poster co-authored by Adedire Adesiji and Keith A. Brown.</p>
+            <p class="links"><a href="https://youtu.be/xt4CwqPg4Lw" target="_blank" rel="noopener">watch the elevator pitch ↗</a></p>
+          </article>
+          <article data-doc="optics" hidden>
+            <h3>Optical Imaging as a Linear System</h3>
+            <p class="meta">ESE 105, WashU · with Samantha Nelson · Fall 2025</p>
+            <p class="tags"><span>MATLAB</span><span>Linear algebra</span><span>Ray optics</span></p>
+            <p>A camera-like optical system modeled entirely as linear algebra: each ray is a 4-vector, and free space and a thin lens are 4×4 matrices. We traced fans of rays through a finite lens, dropped the ones that missed the aperture, and showed the rest converging to form an image.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="rule-top">
-      <div class="section-head">
-        <h2>What I&rsquo;m <em>up to</em></h2>
-        <span class="margin-note">fall 2026, mostly caffeinated</span>
-      </div>
-      <div class="highlights">
-        <div class="highlight">
-          <strong>WashU</strong>
-          <span>B.S. Computer Science + Math &amp; Financial Engineering, expected 2029</span>
-        </div>
-        <div class="highlight">
-          <strong>The Intersection Company</strong>
-          <span>Voluntary Research Collaborator, building CiviCAD full-stack</span>
-        </div>
-        <div class="highlight">
-          <strong>CYC: Consult Your Community</strong>
-          <span>Consulting for Kivindyo Engineering</span>
-        </div>
-        <div class="highlight">
-          <strong>Google Developer Group</strong>
-          <span>Software engineering on AI agents with Capacity STL</span>
-        </div>
-        <div class="highlight">
-          <strong>Women in CS</strong>
-          <span>Professional Development — running career programming for undergrad women in CS</span>
-        </div>
-        <div class="highlight">
-          <strong>Chinese Student Association</strong>
-          <span>GBM Chair &amp; Executive Board Member</span>
+  <!-- ===== About: tabbed profile ===== -->
+  <section class="win" id="about" data-title="about_me.txt" data-x="12%" data-y="16%" data-w="640" hidden aria-label="About me">
+    <div class="win-body profile">
+      <div class="profile-head">
+        <div>
+          <p class="sys">profile · last updated fall 2026</p>
+          <h2>April Zhang</h2>
+          <p class="mood"><b>mood:</b> caffeinated · <b>reading:</b> Moby-Dick · <b>location:</b> St. Louis / Boston</p>
         </div>
       </div>
-    </section>
+      <div class="tabs" role="tablist" aria-label="About sections">
+        <button type="button" role="tab" aria-selected="true" aria-controls="tab-me" id="t-me">about me</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-exp" id="t-exp">experience</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-lead" id="t-lead">leadership</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-skills" id="t-skills">skills</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="tab-me" aria-labelledby="t-me">
+        <p>I grew up in Westborough, Massachusetts, founded a Girls Who Code chapter there mostly because I wanted the club I couldn&rsquo;t find, and now study computer science, math, and financial engineering at WashU in St. Louis.</p>
+        <p>I like problems that involve both a person and a system, where the hard part isn&rsquo;t just making something work but making it work for whoever has to use it.</p>
+        <p>Also true: concertmaster of the MMEA Districts orchestra, co-president and webmaster of my high school&rsquo;s Tri-M Music Honor Society, NHS treasurer, and winner of a business case competition against 200 people, mostly because I like turning a messy problem into a clean story.</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="tab-exp" aria-labelledby="t-exp" hidden>
+        <ol class="entries">
+          <li><span class="date">fall 2026 – now</span><b>Voluntary Research Collaborator, Software Engineering</b><i>The Intersection Company</i>Full-stack work on CiviCAD, the company&rsquo;s engineering product and website, building on my summer compliance research.</li>
+          <li><span class="date">fall 2026 – now</span><b>Consultant</b><i>CYC: Consult Your Community, WashU</i>Consulting for Kivindyo Engineering through WashU&rsquo;s student consulting organization.</li>
+          <li><span class="date">jun – aug 2026</span><b>Researcher / Intern</b><i>The Intersection Company &amp; WPI Lab Research</i>Built a RAG system for roadway compliance evaluation: experiment design, the core pipeline, and validation against real cases.</li>
+          <li><span class="date">jun – aug 2026</span><b>Researcher / Intern</b><i>Holy Cross University Lab Research</i>Reviewed related papers to shape Professor Lin&rsquo;s research directions and led a new system for tracking information across the team.</li>
+          <li><span class="date">jul – aug 2024</span><b>Paid Intern, BU GROW Program</b><i>Keith A. Brown Lab, Boston University</i>Selected at roughly a 13% acceptance rate. Designed and built an automated thin-film spooling station and presented it at a faculty and PhD symposium.</li>
+        </ol>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="tab-lead" aria-labelledby="t-lead" hidden>
+        <ol class="entries">
+          <li><span class="date">fall 2026 – now</span><b>Developer, Capacity STL</b><i>Google Developer Group</i>Software engineering on AI agents.</li>
+          <li><span class="date">jan – fall 2026</span><b>Developer, FloraSense</b><i>Google Developer Group</i>Backend logic, data processing, and an analytics dashboard in Java.</li>
+          <li><span class="date">jan 2026 – now</span><b>Professional Development</b><i>Women in Computer Science</i>Speaker panels, skills workshops, and career programming for undergrad women in CS.</li>
+          <li><span class="date">jan 2026 – now</span><b>GBM Chair &amp; Executive Board</b><i>Chinese Student Association</i>Running general body meetings and helping with large cultural events and performances.</li>
+          <li><span class="date">sep 2022 – may 2025</span><b>Founder / President</b><i>Girls Who Code, Westborough</i>Grew a chapter from 0 to 40 active members through outreach and programming I built from scratch.</li>
+        </ol>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="tab-skills" aria-labelledby="t-skills" hidden>
+        <p class="sys">skills</p>
+        <div class="badges">
+          <span data-i="🐍">Python</span><span data-i="☕">Java</span><span data-i="∑">MATLAB</span><span data-i="⚙">CAD</span><span data-i="中">Mandarin</span><span data-i="☺">teamwork</span>
+        </div>
+        <p class="sys">interests</p>
+        <div class="badges">
+          <span data-i="✦">applied AI</span><span data-i="♥">human-centered</span><span data-i="$">comp finance</span><span data-i="♪">violin</span><span data-i="❄">skating</span><span data-i="❦">reading</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="rule-top">
-      <div class="section-head">
-        <h2>Now <em>reading</em></h2>
-        <span class="margin-note">three at once, as usual</span>
+  <!-- ===== Bookshelf ===== -->
+  <section class="win" id="books" data-title="bookshelf" data-x="40%" data-y="30%" data-w="520" hidden aria-label="Bookshelf">
+    <div class="win-body shelfwin">
+      <p class="sys">click a book ✿</p>
+      <div class="shelf">
+        <button type="button" class="spine" style="--c:#1E9A9A;--h:150px" data-book="Anna Karenina|Leo Tolstoy|all-time favorite">Anna Karenina</button>
+        <button type="button" class="spine" style="--c:#A8714B;--h:122px" data-book="Perfume|Patrick Süskind|all-time favorite">Perfume</button>
+        <button type="button" class="spine tilt" style="--c:#E0A93B;--h:136px" data-book="Geek Love|Katherine Dunn|all-time favorite">Geek Love</button>
+        <button type="button" class="spine" style="--c:#0E5E63;--h:158px" data-book="East of Eden|John Steinbeck|all-time favorite">East of Eden</button>
+        <button type="button" class="spine" style="--c:#6B4226;--h:162px" data-book="Slaughterhouse-Five|Kurt Vonnegut|all-time favorite">Slaughterhouse-Five</button>
+        <span class="bookend" aria-hidden="true"></span>
+        <button type="button" class="spine dots" style="--c:#9FDAD3;--h:146px" data-book="The Count of Monte Cristo|Alexandre Dumas|reading now">Monte Cristo</button>
+        <button type="button" class="spine dots" style="--c:#F4C95D;--h:132px" data-book="Moby-Dick|Herman Melville|reading now">Moby-Dick</button>
+        <button type="button" class="spine dots" style="--c:#D9A98A;--h:118px" data-book="The Stepford Wives|Ira Levin|reading now">Stepford Wives</button>
       </div>
-      <div class="player win" data-player>
-        <div class="win-bar">reading_now.exe<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <div class="player-body">
-          <div class="lcd" aria-live="polite">
-            <div class="track" data-p="track">TRACK 01 / 03</div>
-            <div class="title" data-p="title">The Count of Monte Cristo</div>
-            <div class="author" data-p="author">Alexandre Dumas</div>
-            <div class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
-          </div>
-          <div class="controls">
-            <button type="button" data-p="prev" aria-label="Previous book">&#9664;&#9664;</button>
-            <button type="button" data-p="play" aria-label="Play">&#9654;</button>
-            <button type="button" data-p="next" aria-label="Next book">&#9654;&#9654;</button>
-            <span class="count">3 books in rotation</span>
-          </div>
-        </div>
-      </div>
-    </section>
+      <div class="card-note" aria-live="polite"><b data-b="title">pick a book</b><span data-b="author">favorites on the left, current reads on the right</span><em data-b="status"></em></div>
+    </div>
+  </section>
 
-    <section class="rule-top">
-      <div class="section-head">
-        <h2>On the <em>shelf</em></h2>
-        <span class="margin-note">pull a book to open it ↓</span>
+  <!-- ===== Violin ===== -->
+  <section class="win" id="violin" data-title="violin.exe" data-x="55%" data-y="22%" data-w="380" hidden aria-label="Playable violin">
+    <div class="win-body violin">
+      <p class="sys">pluck the strings (or press G, D, A, E)</p>
+      <div class="strings">
+        <button type="button" data-note="196" data-key="g" aria-label="G string"><i></i><span>G</span></button>
+        <button type="button" data-note="293.66" data-key="d" aria-label="D string"><i></i><span>D</span></button>
+        <button type="button" data-note="440" data-key="a" aria-label="A string"><i></i><span>A</span></button>
+        <button type="button" data-note="659.25" data-key="e" aria-label="E string"><i></i><span>E</span></button>
       </div>
-      <div class="shelf-wrap">
-        <div class="shelf">
-          <a class="spine" href="projects.html#rag" style="--c:var(--blue-deep);--h:232px" aria-expanded="false" data-chapter="1" data-meta="Summer 2026 · The Intersection Company &amp; WPI" data-tags="Python · LangChain · ChromaDB · Gemini" data-blurb="A retrieval-augmented pipeline that checks real Massachusetts road segments against pavement-marking and accessibility rules, returning a structured verdict that cites the exact regulation, or &quot;Insufficient Data&quot; instead of a guess." data-ext="https://github.com/A-Zhang0/IntersectionCompanyRAGSystem" data-ext-label="View code"><span>Roadway compliance RAG</span></a>
-          <a class="spine" href="projects.html#hackathon" style="--c:#5F7A55;--h:196px" aria-expanded="false" data-chapter="2" data-meta="DevFest 2026 · team build" data-tags="Full-stack · Trip planning" data-blurb="A trip-planning app built end to end over one long weekend: day-by-day itineraries, collaborative edits, and budget and logistics baked in. Finished and demoed by the end of the event." data-ext="https://github.com/ananyaasri783/DevFest-2026-Itinerary-Planner" data-ext-label="View code"><span>DevFest trip planner</span></a>
-          <a class="spine" href="projects.html#capacity" style="--c:#B07D24;--h:178px" aria-expanded="false" data-chapter="3" data-meta="Fall 2026 – now · Google Developer Group" data-tags="Software engineering · AI agents" data-blurb="Software engineering on AI agents with a small GDG team, working with Capacity. Picked up right after wrapping FloraSense."><span>Capacity STL</span></a>
-          <a class="spine" href="projects.html#mnist" style="--c:#7A4A2C;--h:214px" aria-expanded="false" data-chapter="4" data-meta="Fall 2025 · ESE 1050" data-tags="MATLAB · k-means++ · Outlier detection" data-blurb="A handwritten-digit classifier built on k-means from scratch: k-means++ style seeding, majority-vote labels, and two-sigma outlier flags. 77.5% accuracy on a 200-image test set. The full chapter has a tiny live demo."><span>K-means on MNIST</span></a>
-          <a class="spine lean" href="projects.html#spooling" style="--c:#1A9AA0;--h:240px" aria-expanded="false" data-chapter="5" data-meta="Summer 2024 · BU GROW, Keith A. Brown Lab" data-tags="Arduino · NEMA 17 · Mechanical design" data-blurb="An automated station that spools Mylar thin film for spray coating and optical characterization, driven by a stepper motor and an Arduino. Presented at a BU faculty and PhD symposium." data-ext="https://youtu.be/xt4CwqPg4Lw" data-ext-label="Watch the pitch"><span>Thin-film spooling station</span></a>
-          <a class="spine" href="projects.html#optics" style="--c:#3B2A1E;--h:204px" aria-expanded="false" data-chapter="6" data-meta="Fall 2025 · ESE 105" data-tags="MATLAB · Linear algebra · Ray optics" data-blurb="A camera-like optical system modeled entirely with 4×4 matrices: rays propagate through free space and a finite lens, and the ones that make it through converge to form an image."><span>Optics as linear algebra</span></a>
-          <button class="pile" type="button" data-pile aria-expanded="false" aria-label="Open the pile of books I am reading now">
-            <i style="--c:#0E5E63;width:128px">The Count of Monte Cristo</i>
-            <i style="--c:#5F7A55;width:112px">Moby-Dick</i>
-            <i style="--c:#A8714B;width:120px">The Stepford Wives</i>
-            <span class="pile-label">reading now</span>
-          </button>
-        </div>
-      </div>
+      <p class="small">I play classical violin (I was concertmaster of the MMEA Districts orchestra). This one is synthesized right in your browser.</p>
+    </div>
+  </section>
 
-      <div class="open-book" id="openBook" hidden>
-        <div class="book-body">
-          <div class="page">
-            <span class="chapter" data-f="chapter"></span>
-            <h3 data-f="title" tabindex="-1"></h3>
-            <p class="meta" data-f="meta"></p>
-            <div class="project-tags" data-f="tags"></div>
-            <div class="folio" data-f="folio-l"></div>
-          </div>
-          <div class="page">
-            <p data-f="blurb"></p>
-            <div class="book-actions" data-f="actions"></div>
-            <div class="folio" data-f="folio-r"></div>
-          </div>
-          <div class="book-cover" data-f="cover" aria-hidden="true"></div>
+  <!-- ===== k-means ===== -->
+  <section class="win" id="kmeans" data-title="kmeans.exe" data-x="30%" data-y="26%" data-w="560" hidden aria-label="K-means demo">
+    <div class="win-body">
+      <p class="sys">a tiny version of my MNIST class project: click to add points, then run</p>
+      <div class="kmeans" data-kmeans>
+        <canvas width="520" height="240" role="img" aria-label="Interactive k-means demo"></canvas>
+        <div class="kbar">
+          <button type="button" class="pill teal" data-km="step">run k-means</button>
+          <button type="button" class="pill" data-km="reset">new points</button>
+          <output data-km="status">k = 3</output>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact: mail ===== -->
+  <section class="win" id="contact" data-title="new message" data-x="46%" data-y="14%" data-w="470" hidden aria-label="Contact">
+    <div class="win-body mail">
+      <form class="compose" data-compose>
+        <label><span>to:</span><input type="text" value="aprilz@wustl.edu" readonly></label>
+        <label><span>subject:</span><input type="text" name="subject" placeholder="hi April!"></label>
+        <textarea name="body" rows="5" aria-label="Message" placeholder="research, projects, book recommendations..."></textarea>
+        <div class="send-row">
+          <button type="submit" class="pill teal">send ✉</button>
+          <span class="small">opens your email app</span>
+        </div>
+      </form>
+      <ul class="links">
+        <li><a href="mailto:aprilz@wustl.edu">✉ aprilz@wustl.edu</a></li>
+        <li><a href="https://github.com/A-Zhang0" target="_blank" rel="noopener">⌘ github.com/A-Zhang0</a></li>
+        <li><a href="https://www.linkedin.com/in/aprilzhang2029" target="_blank" rel="noopener">in linkedin.com/in/aprilzhang2029</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">▤ resume (PDF)</a></li>
+      </ul>
+      <p class="away"><span class="dot" aria-hidden="true"></span> status: away, probably reading. checks email often.</p>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div class="container footer-row">
-    <span>April Zhang, 2026</span>
-    <span>Built by hand, bound in HTML, hosted on GitHub Pages</span>
+<!-- ===== Taskbar ===== -->
+<footer class="taskbar">
+  <button type="button" class="start" aria-expanded="false" aria-controls="startmenu">✿ start</button>
+  <div class="tasks" aria-label="Open windows"></div>
+  <div class="tray">
+    <span class="visits" title="Counted in your browser only">visits <b>00001</b></span>
+    <span class="clock" aria-label="Time in St. Louis">--:--</span>
+  </div>
+  <div class="startmenu" id="startmenu" hidden>
+    <div class="sm-side">april.os</div>
+    <ul>
+      <li><button type="button" data-open="welcome">👋 hello!</button></li>
+      <li><button type="button" data-open="projects">📁 projects</button></li>
+      <li><button type="button" data-open="about">📝 about me</button></li>
+      <li><button type="button" data-open="books">📚 bookshelf</button></li>
+      <li><button type="button" data-open="violin">🎻 violin.exe</button></li>
+      <li><button type="button" data-open="kmeans">✳ kmeans.exe</button></li>
+      <li><button type="button" data-open="contact">✉ mail</button></li>
+      <li><a href="resume.pdf" target="_blank" rel="noopener">▤ resume.pdf</a></li>
+    </ul>
   </div>
 </footer>
 
