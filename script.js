@@ -156,7 +156,7 @@
       field('folio-l').textContent = `— ${n * 2 + 10} —`;
       field('folio-r').textContent = `— ${n * 2 + 11} —`;
       const cover = field('cover');
-      cover.style.setProperty('--cover', isPile ? '#57536A' : getComputedStyle(el).getPropertyValue('--c'));
+      cover.style.setProperty('--cover', isPile ? '#5C6E6B' : getComputedStyle(el).getPropertyValue('--c'));
       cover.textContent = title;
 
       spines.forEach((s) => s.setAttribute('aria-expanded', String(s === el)));
@@ -201,7 +201,7 @@
     const ctx = canvas.getContext('2d');
     const status = $('[data-km="status"]', km);
     const K = 3;
-    const COLORS = ['#1B2F5B', '#8E2F3A', '#B07D24'];
+    const COLORS = ['#0E5E63', '#A8714B', '#B07D24'];
     let pts = [];
     let cents = [];
     let labels = [];
@@ -386,6 +386,46 @@
   /* ---------- Contact: stamp the library card ---------- */
   const stamp = $('.stamp');
   if (stamp) setTimeout(() => stamp.classList.add('is-stamped'), reduced ? 0 : 500);
+
+
+  /* ---------- Now-reading player ---------- */
+  const player = $('[data-player]');
+  if (player) {
+    const BOOKS = [
+      ['The Count of Monte Cristo', 'Alexandre Dumas'],
+      ['Moby-Dick', 'Herman Melville'],
+      ['The Stepford Wives', 'Ira Levin'],
+    ];
+    let i = 0;
+    const show = () => {
+      $('[data-p="track"]', player).textContent = `TRACK 0${i + 1} / 0${BOOKS.length}`;
+      $('[data-p="title"]', player).textContent = BOOKS[i][0];
+      $('[data-p="author"]', player).textContent = BOOKS[i][1];
+    };
+    const play = $('[data-p="play"]', player);
+    play.addEventListener('click', () => {
+      const on = player.classList.toggle('playing');
+      play.innerHTML = on ? '&#10074;&#10074;' : '&#9654;';
+      play.setAttribute('aria-label', on ? 'Pause' : 'Play');
+    });
+    $('[data-p="prev"]', player).addEventListener('click', () => { i = (i + BOOKS.length - 1) % BOOKS.length; show(); });
+    $('[data-p="next"]', player).addEventListener('click', () => { i = (i + 1) % BOOKS.length; show(); });
+  }
+
+  /* ---------- Footer visit counter (this browser only, kept honest) ---------- */
+  const row = $('footer .footer-row');
+  if (row) {
+    let n = 1;
+    try {
+      n = Number(localStorage.getItem('az-visits') || 0) + 1;
+      localStorage.setItem('az-visits', String(n));
+    } catch (e) { /* storage blocked: show 1 */ }
+    const c = document.createElement('span');
+    c.className = 'counter';
+    c.innerHTML = `your visits <b>${String(n).padStart(5, '0')}</b>`;
+    c.title = 'Counted in your browser only';
+    row.insertBefore(c, row.children[1] || null);
+  }
 
   /* ---------- Back to top ---------- */
   $$('.back-top').forEach((b) => b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })));
