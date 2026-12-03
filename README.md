@@ -1,33 +1,35 @@
 # April Zhang — personal site
 
-Live at **https://a-zhang0.github.io/**. A small static site with a "personal library" theme:
-plain HTML, CSS and JavaScript, no build step and no dependencies.
+Live at **https://a-zhang0.github.io/**. The whole site is a cute 2000s-style desktop,
+"april.os": polka-dot wallpaper, desktop icons, draggable windows, a taskbar and a start menu.
+Plain HTML, CSS and JavaScript with no build step.
 
-## Pages
+## What's where
 
-| File | What's on it |
+Everything lives in `index.html`. Each window is a `<section class="win" id="...">`:
+
+| id | window |
 | --- | --- |
-| `index.html` | Title-page hero (the cover swings open once per visit), what I'm up to, and a bookshelf of projects that open like books |
-| `projects.html` | Every project as a chapter, with filter chips and a live k-means demo in the MNIST chapter |
-| `about.html` | Experience and leadership timelines (traced by a skate line as you scroll), favorite books, skills |
-| `contact.html` | Library-card contact details and the resume link |
+| `welcome` | hello!.txt: photo and intro |
+| `reading` | now-reading player widget (book list is in `script.js`, search `BOOKS`) |
+| `projects` | file-explorer of projects (sidebar folders filter by `data-cat`) |
+| `about` | tabbed profile: about me, experience, leadership, skills badges |
+| `books` | bookshelf; each spine's `data-book` is `title|author|status` |
+| `violin` | four playable strings, synthesized in the browser |
+| `kmeans` | tiny k-means toy from the MNIST class project |
+| `contact` | mail-style compose box (opens the visitor's email app) and links |
 
-Shared files: `styles.css` (all styling, colors are CSS variables at the top), `script.js`
-(all interactions), `favicon.svg`, and `assets/` for images. `assets/og-image.jpg` is the preview
-image shown when the site is shared on LinkedIn, iMessage, etc.
+`data-x`, `data-y` (percent of the desktop) and `data-w` (pixels) set where a window first opens.
+Links like `index.html#projects` open that window directly, and the old `projects.html`,
+`about.html` and `contact.html` redirect there. On phones, the desktop becomes a home screen
+and windows open full-screen.
 
 ## Common edits
 
-- **Add a project:** copy an `<article class="project">` block in `projects.html`, give it a new
-  `id`, a chapter number, and `data-cat` (any of `research ai hardware team coursework`). To put it
-  on the homepage shelf too, copy one `<a class="spine">` in `index.html` and point its `href` at
-  `projects.html#your-id`.
-- **Change what I'm reading:** edit the `.pile` books in `index.html` and `about.html`, and the
-  "Reading now" text in `script.js` (search for `isPile`).
-- **Swap the resume:** replace `resume.pdf` with a file of the same name.
+- **Add a project:** add a file button in `.files` and a matching `<article data-doc="...">` in `.preview`.
+- **Change current reads:** edit `BOOKS` in `script.js` and the `dots` spines in the bookshelf.
+- **Add photos later:** put them in `assets/` and drop an `<img>` into any window body.
+- **Colors and fonts:** CSS variables at the top of `styles.css`.
 
-## Updating
-
-Edit in GitHub's web editor (press `.` on the repo page) or locally, then commit to `main`.
-GitHub Pages republishes within a minute or two. Animations respect the visitor's
-"reduce motion" setting.
+Edit on GitHub (press `.` on the repo page) or locally, commit to `main`, and Pages
+republishes in a minute or two.
