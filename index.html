@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>April Zhang</title>
 <meta name="description" content="April Zhang: CS + Math & Financial Engineering student at WashU. Applied AI, human-centered systems, and classical violin.">
+<meta name="theme-color" content="#0E5E63">
 <meta property="og:type" content="website">
 <meta property="og:title" content="April Zhang">
 <meta property="og:description" content="April Zhang: CS + Math & Financial Engineering student at WashU. Applied AI, human-centered systems, and classical violin.">
@@ -14,7 +15,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Shadows+Into+Light+Two&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Glass+Antiqua&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Share+Tech+Mono&family=VT323&family=Shadows+Into+Light+Two&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -124,6 +125,30 @@
 
     <section class="rule-top">
       <div class="section-head">
+        <h2>Now <em>reading</em></h2>
+        <span class="margin-note">three at once, as usual</span>
+      </div>
+      <div class="player win" data-player>
+        <div class="win-bar">reading_now.exe<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="player-body">
+          <div class="lcd" aria-live="polite">
+            <div class="track" data-p="track">TRACK 01 / 03</div>
+            <div class="title" data-p="title">The Count of Monte Cristo</div>
+            <div class="author" data-p="author">Alexandre Dumas</div>
+            <div class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+          </div>
+          <div class="controls">
+            <button type="button" data-p="prev" aria-label="Previous book">&#9664;&#9664;</button>
+            <button type="button" data-p="play" aria-label="Play">&#9654;</button>
+            <button type="button" data-p="next" aria-label="Next book">&#9654;&#9654;</button>
+            <span class="count">3 books in rotation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rule-top">
+      <div class="section-head">
         <h2>On the <em>shelf</em></h2>
         <span class="margin-note">pull a book to open it ↓</span>
       </div>
@@ -131,14 +156,14 @@
         <div class="shelf">
           <a class="spine" href="projects.html#rag" style="--c:var(--blue-deep);--h:232px" aria-expanded="false" data-chapter="1" data-meta="Summer 2026 · The Intersection Company &amp; WPI" data-tags="Python · LangChain · ChromaDB · Gemini" data-blurb="A retrieval-augmented pipeline that checks real Massachusetts road segments against pavement-marking and accessibility rules, returning a structured verdict that cites the exact regulation, or &quot;Insufficient Data&quot; instead of a guess." data-ext="https://github.com/A-Zhang0/IntersectionCompanyRAGSystem" data-ext-label="View code"><span>Roadway compliance RAG</span></a>
           <a class="spine" href="projects.html#hackathon" style="--c:#5F7A55;--h:196px" aria-expanded="false" data-chapter="2" data-meta="DevFest 2026 · team build" data-tags="Full-stack · Trip planning" data-blurb="A trip-planning app built end to end over one long weekend: day-by-day itineraries, collaborative edits, and budget and logistics baked in. Finished and demoed by the end of the event." data-ext="https://github.com/ananyaasri783/DevFest-2026-Itinerary-Planner" data-ext-label="View code"><span>DevFest trip planner</span></a>
-          <a class="spine" href="projects.html#capacity" style="--c:#9A7022;--h:178px" aria-expanded="false" data-chapter="3" data-meta="Fall 2026 – now · Google Developer Group" data-tags="Software engineering · AI agents" data-blurb="Software engineering on AI agents with a small GDG team, working with Capacity. Picked up right after wrapping FloraSense."><span>Capacity STL</span></a>
-          <a class="spine" href="projects.html#mnist" style="--c:#8E3B46;--h:214px" aria-expanded="false" data-chapter="4" data-meta="Fall 2025 · ESE 1050" data-tags="MATLAB · k-means++ · Outlier detection" data-blurb="A handwritten-digit classifier built on k-means from scratch: k-means++ style seeding, majority-vote labels, and two-sigma outlier flags. 77.5% accuracy on a 200-image test set. The full chapter has a tiny live demo."><span>K-means on MNIST</span></a>
-          <a class="spine lean" href="projects.html#spooling" style="--c:#2F5FC4;--h:240px" aria-expanded="false" data-chapter="5" data-meta="Summer 2024 · BU GROW, Keith A. Brown Lab" data-tags="Arduino · NEMA 17 · Mechanical design" data-blurb="An automated station that spools Mylar thin film for spray coating and optical characterization, driven by a stepper motor and an Arduino. Presented at a BU faculty and PhD symposium." data-ext="https://youtu.be/xt4CwqPg4Lw" data-ext-label="Watch the pitch"><span>Thin-film spooling station</span></a>
-          <a class="spine" href="projects.html#optics" style="--c:#14223A;--h:204px" aria-expanded="false" data-chapter="6" data-meta="Fall 2025 · ESE 105" data-tags="MATLAB · Linear algebra · Ray optics" data-blurb="A camera-like optical system modeled entirely with 4×4 matrices: rays propagate through free space and a finite lens, and the ones that make it through converge to form an image."><span>Optics as linear algebra</span></a>
+          <a class="spine" href="projects.html#capacity" style="--c:#B07D24;--h:178px" aria-expanded="false" data-chapter="3" data-meta="Fall 2026 – now · Google Developer Group" data-tags="Software engineering · AI agents" data-blurb="Software engineering on AI agents with a small GDG team, working with Capacity. Picked up right after wrapping FloraSense."><span>Capacity STL</span></a>
+          <a class="spine" href="projects.html#mnist" style="--c:#7A4A2C;--h:214px" aria-expanded="false" data-chapter="4" data-meta="Fall 2025 · ESE 1050" data-tags="MATLAB · k-means++ · Outlier detection" data-blurb="A handwritten-digit classifier built on k-means from scratch: k-means++ style seeding, majority-vote labels, and two-sigma outlier flags. 77.5% accuracy on a 200-image test set. The full chapter has a tiny live demo."><span>K-means on MNIST</span></a>
+          <a class="spine lean" href="projects.html#spooling" style="--c:#1A9AA0;--h:240px" aria-expanded="false" data-chapter="5" data-meta="Summer 2024 · BU GROW, Keith A. Brown Lab" data-tags="Arduino · NEMA 17 · Mechanical design" data-blurb="An automated station that spools Mylar thin film for spray coating and optical characterization, driven by a stepper motor and an Arduino. Presented at a BU faculty and PhD symposium." data-ext="https://youtu.be/xt4CwqPg4Lw" data-ext-label="Watch the pitch"><span>Thin-film spooling station</span></a>
+          <a class="spine" href="projects.html#optics" style="--c:#3B2A1E;--h:204px" aria-expanded="false" data-chapter="6" data-meta="Fall 2025 · ESE 105" data-tags="MATLAB · Linear algebra · Ray optics" data-blurb="A camera-like optical system modeled entirely with 4×4 matrices: rays propagate through free space and a finite lens, and the ones that make it through converge to form an image."><span>Optics as linear algebra</span></a>
           <button class="pile" type="button" data-pile aria-expanded="false" aria-label="Open the pile of books I am reading now">
-            <i style="--c:#1B2F5B;width:128px">The Count of Monte Cristo</i>
+            <i style="--c:#0E5E63;width:128px">The Count of Monte Cristo</i>
             <i style="--c:#5F7A55;width:112px">Moby-Dick</i>
-            <i style="--c:#8E2F3A;width:120px">The Stepford Wives</i>
+            <i style="--c:#A8714B;width:120px">The Stepford Wives</i>
             <span class="pile-label">reading now</span>
           </button>
         </div>
