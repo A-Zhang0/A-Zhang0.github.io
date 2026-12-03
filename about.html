@@ -4,9 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — April Zhang</title>
+<meta name="description" content="Experience, leadership, and the longer story of April Zhang, a CS + Math & Financial Engineering student at WashU.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About — April Zhang">
+<meta property="og:description" content="Experience, leadership, and the longer story of April Zhang, a CS + Math & Financial Engineering student at WashU.">
+<meta property="og:url" content="https://a-zhang0.github.io/about.html">
+<meta property="og:image" content="https://a-zhang0.github.io/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Shadows+Into+Light+Two&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<div class="ribbon" aria-hidden="true"></div>
 
 <nav class="site-nav">
   <div class="container">
@@ -25,9 +38,9 @@
 
 <main>
   <div class="container">
-    <section class="hero" style="padding-bottom: 12px;">
-      <div class="hero-eyebrow">The longer version</div>
-      <h1 style="font-size: clamp(2rem, 5vw, 2.8rem);">About</h1>
+    <section class="hero compact">
+      <p class="kicker">The longer version</p>
+      <h1 class="page-title">About <em>me</em></h1>
       <p class="hero-tagline">
         I grew up in Westborough, Massachusetts, founded a Girls Who Code chapter there mostly because
         I wanted the club I couldn't find, and now study computer science, math, and financial engineering
@@ -41,7 +54,7 @@
     </section>
 
     <section class="rule-top">
-      <div class="section-head"><h2>Experience</h2></div>
+      <div class="section-head"><h2>Experience</h2><span class="margin-note">follow the skate marks ↓</span></div>
       <div class="timeline">
         <div class="timeline-item">
           <span class="when">Fall 2026 – Present</span>
@@ -87,18 +100,18 @@
     <section class="rule-top">
       <div class="photo-row">
         <figure>
-          <img src="assets/campus-row1.jpg" alt="WashU's engineering building glowing at sunset, with downtown St. Louis visible in the distance.">
+          <img src="assets/campus-row1.jpg" loading="lazy" alt="WashU's engineering building glowing at sunset, with downtown St. Louis visible in the distance.">
           <figcaption>Where a lot of the research actually happens.</figcaption>
         </figure>
         <figure>
-          <img src="assets/campus-row2.jpg" alt="Students gathered on WashU's main quad at golden hour, with Brookings Hall silhouetted against the sunset.">
+          <img src="assets/campus-row2.jpg" loading="lazy" alt="Students gathered on WashU's main quad at golden hour, with Brookings Hall silhouetted against the sunset.">
           <figcaption>The quad, on a good evening.</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="rule-top">
-      <div class="section-head"><h2>Leadership &amp; community</h2></div>
+      <div class="section-head"><h2>Leadership &amp; <em>community</em></h2></div>
       <div class="timeline">
         <div class="timeline-item">
           <span class="when">Fall 2026 – Present</span>
@@ -137,16 +150,36 @@
       </div>
     </section>
 
+    <section class="rule-top">
+      <div class="section-head">
+        <h2>Books that <em>stuck</em></h2>
+        <span class="margin-note">all-time favorites, in no order</span>
+      </div>
+      <div class="shelf small-shelf" role="list" aria-label="Favorite books">
+          <div class="spine static" style="--c:#1B2F5B;--h:220px" role="listitem"><span>Anna Karenina <small>· Tolstoy</small></span></div>
+          <div class="spine static" style="--c:#8E2F3A;--h:184px" role="listitem"><span>Perfume <small>· Süskind</small></span></div>
+          <div class="spine static" style="--c:#5F7A55;--h:204px" role="listitem"><span>Geek Love <small>· Dunn</small></span></div>
+          <div class="spine static" style="--c:#9A7022;--h:232px" role="listitem"><span>East of Eden <small>· Steinbeck</small></span></div>
+          <div class="spine static" style="--c:#57536A;--h:246px" role="listitem"><span>Slaughterhouse-Five <small>· Vonnegut</small></span></div>
+          <div class="pile" role="listitem" aria-label="Reading now: The Count of Monte Cristo, Moby-Dick, The Stepford Wives">
+            <i style="--c:#1B2F5B;width:128px">The Count of Monte Cristo</i>
+            <i style="--c:#5F7A55;width:112px">Moby-Dick</i>
+            <i style="--c:#8E2F3A;width:120px">The Stepford Wives</i>
+            <span class="pile-label">reading now</span>
+          </div>
+      </div>
+    </section>
+
     <section class="rule-top two-col">
       <div>
-        <h2 style="margin-bottom: 16px;">Skills</h2>
+        <h2 class="col-title">Skills</h2>
         <div class="taglist">
           <span>Python</span><span>Java</span><span>MATLAB</span><span>CAD</span>
           <span>Mandarin Chinese (fluent)</span><span>Cross-functional collaboration</span>
         </div>
       </div>
       <div>
-        <h2 style="margin-bottom: 16px;">Interests</h2>
+        <h2 class="col-title">Interests</h2>
         <div class="taglist">
           <span>Applied AI</span><span>Human-centered tech</span><span>Computational finance</span>
           <span>Classical violin</span><span>Figure skating</span><span>Reading</span>
@@ -156,14 +189,14 @@
 
     <section class="rule-top">
       <div class="section-head">
-        <h2>Also true about me</h2>
+        <h2>Also true <em>about me</em></h2>
         <svg class="doodle" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
           <path d="M5 9c0-2 2-3 4-3s4 1 4 3-2 3-4 4c2 1 4 2 4 4s-2 3-4 3-4-1-4-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           <path d="M15 22h10M17 26h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
       </div>
       <div class="profile-feature">
-        <img src="assets/headshot.jpg" alt="April Zhang smiling under the archways of WashU's Danforth Campus.">
+        <img src="assets/headshot.jpg" width="700" height="788" loading="lazy" alt="April Zhang smiling under the archways of WashU's Danforth Campus.">
         <div>
           <p>
             Concertmaster of the MMEA Districts orchestra, co-president and webmaster of my high school's
@@ -171,6 +204,7 @@
             who won a business case competition against 200 people mostly because I like turning a messy
             problem into a clean story.
           </p>
+          <p>Also: I was born in April and named April. It&rsquo;s exactly as simple as it sounds.</p>
           <span class="cap">April, under the arches — WashU, Fall 2026</span>
         </div>
       </div>
@@ -179,9 +213,9 @@
 </main>
 
 <footer>
-  <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:10px;">
+  <div class="container footer-row">
     <span>April Zhang, 2026</span>
-    <a href="contact.html" class="underline-link">Get in touch</a>
+    <button type="button" class="back-top underline-link">Back to the top ↑</button>
   </div>
 </footer>
 

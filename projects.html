@@ -4,9 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projects — April Zhang</title>
+<meta name="description" content="Research, hackathon builds, and coursework by April Zhang: a roadway-compliance RAG system, k-means on MNIST, a thin-film spooling station, and more.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects — April Zhang">
+<meta property="og:description" content="Research, hackathon builds, and coursework by April Zhang: a roadway-compliance RAG system, k-means on MNIST, a thin-film spooling station, and more.">
+<meta property="og:url" content="https://a-zhang0.github.io/projects.html">
+<meta property="og:image" content="https://a-zhang0.github.io/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Shadows+Into+Light+Two&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<div class="ribbon" aria-hidden="true"></div>
 
 <nav class="site-nav">
   <div class="container">
@@ -25,13 +38,22 @@
 
 <main>
   <div class="container">
-    <section class="hero" style="padding-bottom: 12px;">
-      <div class="hero-eyebrow">Selected work</div>
-      <h1 style="font-size: clamp(2rem, 5vw, 2.8rem);">Projects</h1>
-      <p class="hero-tagline">Research, a hackathon build, ongoing community work, and coursework. More to come.</p>
+    <section class="hero compact">
+      <p class="kicker">Selected work</p>
+      <h1 class="page-title">The <em>chapters</em></h1>
+      <p class="hero-tagline">Research, a hackathon build, ongoing community work, and coursework. Read in order, or skip to the chapters you like.</p>
     </section>
 
-    <div id="rag" class="project rule-top">
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="research" aria-pressed="false">Research</button>
+      <button type="button" data-filter="ai" aria-pressed="false">AI &amp; data</button>
+      <button type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
+      <button type="button" data-filter="team" aria-pressed="false">Team builds</button>
+      <button type="button" data-filter="coursework" aria-pressed="false">Coursework</button>
+    </div>
+
+    <article id="rag" class="project" data-cat="research ai">
       <div class="project-icon">
         <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
           <rect x="6" y="8" width="22" height="18" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
@@ -39,6 +61,7 @@
         </svg>
       </div>
       <div>
+        <span class="chapter">Chapter 01</span>
         <h3>Roadway Compliance RAG System</h3>
         <span class="where">The Intersection Company &amp; WPI Lab Research — Researcher/Intern, Summer 2026</span>
         <div class="project-tags">
@@ -68,9 +91,9 @@
           <a class="underline-link" href="https://github.com/A-Zhang0/IntersectionCompanyRAGSystem" target="_blank" rel="noopener">View on GitHub</a>
         </div>
       </div>
-    </div>
+    </article>
 
-    <div id="hackathon" class="project">
+    <article id="hackathon" class="project" data-cat="team">
       <div class="project-icon">
         <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
           <path d="M8 24l6-14 6 14M11 19h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -78,6 +101,7 @@
         </svg>
       </div>
       <div>
+        <span class="chapter">Chapter 02</span>
         <h3>DevFest 2026 Itinerary Planner</h3>
         <span class="where">DevFest 2026 Hackathon — Full-stack, built and demoed with a team</span>
         <div class="project-tags">
@@ -93,15 +117,16 @@
           <a class="underline-link" href="https://github.com/ananyaasri783/DevFest-2026-Itinerary-Planner" target="_blank" rel="noopener">View on GitHub</a>
         </div>
       </div>
-    </div>
+    </article>
 
-    <div id="capacity" class="project">
+    <article id="capacity" class="project" data-cat="ai team">
       <div class="project-icon">
         <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
           <path d="M17 26V12M17 12c-4 0-6-3-6-7 4 0 7 2 7 6M17 12c4 0 6-3 6-7-4 0-7 2-7 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
       <div>
+        <span class="chapter">Chapter 03</span>
         <h3>Capacity STL</h3>
         <span class="where">Google Developer Group — Developer, Fall 2026 – Present</span>
         <div class="project-tags">
@@ -113,15 +138,16 @@
           a new project picked up after wrapping up FloraSense.
         </p>
       </div>
-    </div>
+    </article>
 
-    <div id="florasense" class="project">
+    <article id="florasense" class="project" data-cat="ai team">
       <div class="project-icon">
         <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
           <path d="M17 26V12M17 12c-4 0-6-3-6-7 4 0 7 2 7 6M17 12c4 0 6-3 6-7-4 0-7 2-7 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
       <div>
+        <span class="chapter">Chapter 04</span>
         <h3>FloraSense</h3>
         <span class="where">Google Developer Group — Developer, Jan 2026 – Fall 2026</span>
         <div class="project-tags">
@@ -134,13 +160,13 @@
           across services.
         </p>
         <figure class="project-screenshot">
-          <img src="assets/florasense-dashboard.png" alt="FloraSense dashboard showing Gemini and GPT plant identification success rates as pie charts, and a log-scale bar chart comparing successes and failures across gemini, gpt, webid, and unspecified services.">
+          <img src="assets/florasense-dashboard.webp" width="1400" height="838" loading="lazy" alt="FloraSense dashboard showing Gemini and GPT plant identification success rates as pie charts, and a log-scale bar chart comparing successes and failures across gemini, gpt, webid, and unspecified services.">
           <figcaption>Plant ID Success Metrics — Gemini held a 69.4% success rate versus GPT's 92.5% on the same identification task, tracked here alongside raw volume by service.</figcaption>
         </figure>
       </div>
-    </div>
+    </article>
 
-    <div id="mnist" class="project rule-top">
+    <article id="mnist" class="project" data-cat="coursework ai">
       <div class="project-icon">
         <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
           <circle cx="11" cy="12" r="2.6" stroke="currentColor" stroke-width="1.6"/>
@@ -150,6 +176,7 @@
         </svg>
       </div>
       <div>
+        <span class="chapter">Chapter 05</span>
         <h3>Exploring K-means Clustering on MNIST</h3>
         <span class="where">ESE 1050, WashU — with Samantha Nelson, Fall 2025</span>
         <div class="project-tags">
@@ -171,10 +198,19 @@
           cleanly; fives and eights were the most commonly confused, since their handwritten shapes
           overlap the most.
         </p>
+        <figure class="kmeans" data-kmeans>
+          <canvas width="720" height="230" role="img" aria-label="Interactive k-means demo: colored points grouped around three moving centroids."></canvas>
+          <figcaption class="kmeans-bar">
+            <button type="button" data-km="step">Run k-means</button>
+            <button type="button" data-km="reset">New points</button>
+            <span>Try it: click the canvas to add points.</span>
+            <output data-km="status">k = 3</output>
+          </figcaption>
+        </figure>
       </div>
-    </div>
+    </article>
 
-    <div id="spooling" class="project">
+    <article id="spooling" class="project" data-cat="research hardware">
       <div class="project-icon">
         <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
           <circle cx="12" cy="17" r="6" stroke="currentColor" stroke-width="1.6"/>
@@ -183,6 +219,7 @@
         </svg>
       </div>
       <div>
+        <span class="chapter">Chapter 06</span>
         <h3>Automated Thin-Film Spooling Station</h3>
         <span class="where">Boston University, Keith A. Brown Lab — BU GROW Program, Summer 2024</span>
         <div class="project-tags">
@@ -202,13 +239,13 @@
           <a class="underline-link" href="https://youtu.be/xt4CwqPg4Lw" target="_blank" rel="noopener">Watch the elevator pitch</a>
         </div>
         <figure class="project-screenshot">
-          <img src="assets/spooling-station.jpg" alt="April Zhang presenting her research poster, 'Design and Construction of an Automated Thin-Film Spooling Station for Enhanced Spray Coating Applications,' at a BU GROW symposium, with the spooling hardware visible on a table beside her.">
+          <img src="assets/spooling-station.jpg" width="900" height="675" loading="lazy" alt="April Zhang presenting her research poster, 'Design and Construction of an Automated Thin-Film Spooling Station for Enhanced Spray Coating Applications,' at a BU GROW symposium, with the spooling hardware visible on a table beside her.">
           <figcaption>Presenting at the BU GROW symposium, with the spooling hardware on the table beside her.</figcaption>
         </figure>
       </div>
-    </div>
+    </article>
 
-    <div id="optics" class="project">
+    <article id="optics" class="project" data-cat="coursework">
       <div class="project-icon">
         <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
           <ellipse cx="17" cy="17" rx="5" ry="9" stroke="currentColor" stroke-width="1.6"/>
@@ -216,6 +253,7 @@
         </svg>
       </div>
       <div>
+        <span class="chapter">Chapter 07</span>
         <h3>Optical Imaging as a Linear System</h3>
         <span class="where">ESE 105, WashU — with Samantha Nelson, Fall 2025</span>
         <div class="project-tags">
@@ -232,14 +270,14 @@
           an image.
         </p>
       </div>
-    </div>
+    </article>
   </div>
 </main>
 
 <footer>
-  <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:10px;">
+  <div class="container footer-row">
     <span>April Zhang, 2026</span>
-    <a href="contact.html" class="underline-link">Get in touch</a>
+    <button type="button" class="back-top underline-link">Back to the top ↑</button>
   </div>
 </footer>
 
