@@ -4,10 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>April Zhang</title>
-<meta name="description" content="April Zhang — CS + Math & Financial Engineering student at WashU. Applied AI, human-centered systems, and classical violin.">
+<meta name="description" content="April Zhang: CS + Math & Financial Engineering student at WashU. Applied AI, human-centered systems, and classical violin.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="April Zhang">
+<meta property="og:description" content="April Zhang: CS + Math & Financial Engineering student at WashU. Applied AI, human-centered systems, and classical violin.">
+<meta property="og:url" content="https://a-zhang0.github.io/">
+<meta property="og:image" content="https://a-zhang0.github.io/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Shadows+Into+Light+Two&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<div class="ribbon" aria-hidden="true"></div>
 
 <nav class="site-nav">
   <div class="container">
@@ -24,41 +36,63 @@
   </div>
 </nav>
 
-<div class="parallax-header" id="parallaxHeader" aria-hidden="true">
-  <img src="assets/campus-row2.jpg" class="ph-layer active" alt="">
-  <img src="assets/campus-row1.jpg" class="ph-layer" alt="">
-  <img src="assets/campus-banner.jpg" class="ph-layer" alt="">
-  <div class="ph-fade"></div>
-</div>
+<header class="title-spread">
+  <div class="spread">
+    <div class="leaf leaf-left">
+      <figure class="polaroid">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="assets/headshot.jpg" width="700" height="788" alt="April Zhang smiling under the archways of WashU's Danforth Campus.">
+        <figcaption>me, under the arches</figcaption>
+      </figure>
+      <p class="margin-note note-photo" aria-hidden="true">← born in April, named April</p>
+      <div class="ex-libris" aria-hidden="true">
+        <span>ex libris</span>
+        <strong>A.Z.</strong>
+        <span>St. Louis · Boston</span>
+      </div>
+    </div>
+    <div class="leaf leaf-right">
+      <p class="kicker">A portfolio in several chapters</p>
+      <h1>April <em>Zhang</em></h1>
+      <button class="string" type="button" aria-label="Pluck a violin string (plays a short note)">
+        <svg class="hero-underline" viewBox="0 0 260 14" aria-hidden="true">
+          <path d="M4 7 Q 130 7 256 7" />
+        </svg>
+        <span class="string-hint" aria-hidden="true">pluck me ♪</span>
+      </button>
+      <p class="subtitle">computer science · math · financial engineering<br>Washington University in St. Louis, class of 2029</p>
+      <p class="hero-tagline">
+        I build applied AI for systems people actually have to use. This past summer that meant a RAG
+        pipeline that checks real roads against real regulations; other times it&rsquo;s a trip planner built with a team
+        over one long hackathon weekend.
+      </p>
+      <p class="hero-tagline small">
+        Off-screen: classical violin, figure skating, and a to-read pile that grows faster than I clear it.
+      </p>
+      <div class="hero-actions">
+        <a class="btn filled" href="projects.html">Read the chapters</a>
+        <a class="btn" href="contact.html">Write to me</a>
+      </div>
+      <p class="folio">— i —</p>
+    </div>
+    <div class="spread-cover" aria-hidden="true">
+      <div class="cover-inner">
+        <span class="cover-rule"></span>
+        <strong>April Zhang</strong>
+        <em>a portfolio</em>
+        <span class="cover-rule"></span>
+      </div>
+    </div>
+  </div>
+</header>
 
 <main>
   <div class="container">
-    <section class="hero">
-      <div class="hero-eyebrow">St. Louis, MO / Boston, MA</div>
-      <h1>April Zhang
-        <svg class="hero-underline" viewBox="0 0 260 14" aria-hidden="true">
-          <path d="M4 9 C 60 4, 120 12, 180 6 C 210 3, 235 8, 256 5" />
-        </svg>
-      </h1>
-      <p class="hero-tagline">
-        I study computer science, math, and financial engineering at Washington University in St. Louis.
-        Most of what I build sits at the intersection of applied AI and systems people actually have to use —
-        this past summer that meant a RAG pipeline for checking roadway compliance against real regulations;
-        other times it's a full trip-planning app built with a team over one long hackathon weekend.
-      </p>
-      <p class="hero-tagline">
-        Off-screen I play classical violin, figure skate, and am slowly working through a to-read pile
-        that grows faster than I clear it.
-      </p>
-      <div class="hero-actions">
-        <a class="btn filled" href="projects.html">See my projects</a>
-        <a class="btn" href="contact.html">Get in touch</a>
-      </div>
-    </section>
 
     <section class="rule-top">
       <div class="section-head">
-        <h2>Currently</h2>
+        <h2>What I&rsquo;m <em>up to</em></h2>
+        <span class="margin-note">fall 2026, mostly caffeinated</span>
       </div>
       <div class="highlights">
         <div class="highlight">
@@ -90,36 +124,41 @@
 
     <section class="rule-top">
       <div class="section-head">
-        <h2>Recent work</h2>
-        <svg class="doodle" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-          <path d="M9 27c0-8 2-14 8-18 1 5-1 9-4 12 5-2 9-6 9-13 0-2-1-4-2-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="9.5" cy="27.5" r="2.3" stroke="currentColor" stroke-width="1.6"/>
-        </svg>
+        <h2>On the <em>shelf</em></h2>
+        <span class="margin-note">pull a book to open it ↓</span>
       </div>
-      <div class="preview-list">
-        <div class="preview-item">
-          <a href="projects.html#rag">Roadway compliance RAG system</a>
-          <span class="tag">Python · LangChain · Gemini</span>
+      <div class="shelf-wrap">
+        <div class="shelf">
+          <a class="spine" href="projects.html#rag" style="--c:var(--blue-deep);--h:232px" aria-expanded="false" data-chapter="1" data-meta="Summer 2026 · The Intersection Company &amp; WPI" data-tags="Python · LangChain · ChromaDB · Gemini" data-blurb="A retrieval-augmented pipeline that checks real Massachusetts road segments against pavement-marking and accessibility rules, returning a structured verdict that cites the exact regulation, or &quot;Insufficient Data&quot; instead of a guess." data-ext="https://github.com/A-Zhang0/IntersectionCompanyRAGSystem" data-ext-label="View code"><span>Roadway compliance RAG</span></a>
+          <a class="spine" href="projects.html#hackathon" style="--c:#5F7A55;--h:196px" aria-expanded="false" data-chapter="2" data-meta="DevFest 2026 · team build" data-tags="Full-stack · Trip planning" data-blurb="A trip-planning app built end to end over one long weekend: day-by-day itineraries, collaborative edits, and budget and logistics baked in. Finished and demoed by the end of the event." data-ext="https://github.com/ananyaasri783/DevFest-2026-Itinerary-Planner" data-ext-label="View code"><span>DevFest trip planner</span></a>
+          <a class="spine" href="projects.html#capacity" style="--c:#9A7022;--h:178px" aria-expanded="false" data-chapter="3" data-meta="Fall 2026 – now · Google Developer Group" data-tags="Software engineering · AI agents" data-blurb="Software engineering on AI agents with a small GDG team, working with Capacity. Picked up right after wrapping FloraSense."><span>Capacity STL</span></a>
+          <a class="spine" href="projects.html#mnist" style="--c:#8E3B46;--h:214px" aria-expanded="false" data-chapter="4" data-meta="Fall 2025 · ESE 1050" data-tags="MATLAB · k-means++ · Outlier detection" data-blurb="A handwritten-digit classifier built on k-means from scratch: k-means++ style seeding, majority-vote labels, and two-sigma outlier flags. 77.5% accuracy on a 200-image test set. The full chapter has a tiny live demo."><span>K-means on MNIST</span></a>
+          <a class="spine lean" href="projects.html#spooling" style="--c:#2F5FC4;--h:240px" aria-expanded="false" data-chapter="5" data-meta="Summer 2024 · BU GROW, Keith A. Brown Lab" data-tags="Arduino · NEMA 17 · Mechanical design" data-blurb="An automated station that spools Mylar thin film for spray coating and optical characterization, driven by a stepper motor and an Arduino. Presented at a BU faculty and PhD symposium." data-ext="https://youtu.be/xt4CwqPg4Lw" data-ext-label="Watch the pitch"><span>Thin-film spooling station</span></a>
+          <a class="spine" href="projects.html#optics" style="--c:#14223A;--h:204px" aria-expanded="false" data-chapter="6" data-meta="Fall 2025 · ESE 105" data-tags="MATLAB · Linear algebra · Ray optics" data-blurb="A camera-like optical system modeled entirely with 4×4 matrices: rays propagate through free space and a finite lens, and the ones that make it through converge to form an image."><span>Optics as linear algebra</span></a>
+          <button class="pile" type="button" data-pile aria-expanded="false" aria-label="Open the pile of books I am reading now">
+            <i style="--c:#1B2F5B;width:128px">The Count of Monte Cristo</i>
+            <i style="--c:#5F7A55;width:112px">Moby-Dick</i>
+            <i style="--c:#8E2F3A;width:120px">The Stepford Wives</i>
+            <span class="pile-label">reading now</span>
+          </button>
         </div>
-        <div class="preview-item">
-          <a href="projects.html#mnist">K-means clustering on MNIST</a>
-          <span class="tag">MATLAB · ESE 1050</span>
-        </div>
-        <div class="preview-item">
-          <a href="projects.html#spooling">Automated Thin-Film Spooling Station</a>
-          <span class="tag">Arduino · Mechanical Design</span>
-        </div>
-        <div class="preview-item">
-          <a href="projects.html#optics">Optical Imaging as a Linear System</a>
-          <span class="tag">MATLAB · Linear Algebra</span>
-        </div>
-        <div class="preview-item">
-          <a href="projects.html#hackathon">DevFest 2026 Itinerary Planner</a>
-          <span class="tag">Full-stack · Hackathon</span>
-        </div>
-        <div class="preview-item">
-          <a href="projects.html#capacity">Capacity STL</a>
-          <span class="tag">Software Engineering · AI Agents</span>
+      </div>
+
+      <div class="open-book" id="openBook" hidden>
+        <div class="book-body">
+          <div class="page">
+            <span class="chapter" data-f="chapter"></span>
+            <h3 data-f="title" tabindex="-1"></h3>
+            <p class="meta" data-f="meta"></p>
+            <div class="project-tags" data-f="tags"></div>
+            <div class="folio" data-f="folio-l"></div>
+          </div>
+          <div class="page">
+            <p data-f="blurb"></p>
+            <div class="book-actions" data-f="actions"></div>
+            <div class="folio" data-f="folio-r"></div>
+          </div>
+          <div class="book-cover" data-f="cover" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -127,9 +166,9 @@
 </main>
 
 <footer>
-  <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:10px;">
+  <div class="container footer-row">
     <span>April Zhang, 2026</span>
-    <span>Built by hand, hosted on GitHub Pages</span>
+    <span>Built by hand, bound in HTML, hosted on GitHub Pages</span>
   </div>
 </footer>
 

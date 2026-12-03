@@ -1,57 +1,33 @@
-# April Zhang — Portfolio
+# April Zhang — personal site
 
-A 4-page static site: `index.html` (home), `projects.html`, `about.html`, `contact.html`,
-sharing one `styles.css` and `script.js`. No build step — plain HTML/CSS/JS.
+Live at **https://a-zhang0.github.io/**. A small static site with a "personal library" theme:
+plain HTML, CSS and JavaScript, no build step and no dependencies.
 
-## 1. Put it on GitHub (no command line needed)
+## Pages
 
-1. Go to github.com, sign in, click the **+** in the top right → **New repository**.
-2. Name it `your-username.github.io` (replacing `your-username` with your actual GitHub
-   username, exactly). This special name makes GitHub host it at that URL automatically.
-   - If you'd rather keep it at a sub-path like `your-username.github.io/portfolio`, name
-     it anything you like (e.g. `portfolio`) instead — same steps below, just a different URL.
-3. Leave it **public**, don't add a README (you already have one), click **Create repository**.
-4. On the new repo's page, click **uploading an existing file**.
-5. Drag in every file from this folder (`index.html`, `projects.html`, `about.html`,
-   `contact.html`, `styles.css`, `script.js`, `README.md`) and commit.
-6. Go to **Settings → Pages** (left sidebar). Under "Build and deployment," set
-   **Source** to `Deploy from a branch`, branch `main`, folder `/root`. Save.
-7. Wait ~1 minute, then visit the URL GitHub shows you there. That's your live site.
+| File | What's on it |
+| --- | --- |
+| `index.html` | Title-page hero (the cover swings open once per visit), what I'm up to, and a bookshelf of projects that open like books |
+| `projects.html` | Every project as a chapter, with filter chips and a live k-means demo in the MNIST chapter |
+| `about.html` | Experience and leadership timelines (traced by a skate line as you scroll), favorite books, skills |
+| `contact.html` | Library-card contact details and the resume link |
 
-Any time you want to update it: edit a file locally, or use GitHub's web editor (press
-`.` on your repo page to open it in a browser-based VS Code), commit, and the live site
-updates automatically within a minute or two.
+Shared files: `styles.css` (all styling, colors are CSS variables at the top), `script.js`
+(all interactions), `favicon.svg`, and `assets/` for images. `assets/og-image.jpg` is the preview
+image shown when the site is shared on LinkedIn, iMessage, etc.
 
-## 2. Adding your research project and hackathon files
+## Common edits
 
-You don't need to put your full VS Code project into this same repo unless you want to —
-most people either:
+- **Add a project:** copy an `<article class="project">` block in `projects.html`, give it a new
+  `id`, a chapter number, and `data-cat` (any of `research ai hardware team coursework`). To put it
+  on the homepage shelf too, copy one `<a class="spine">` in `index.html` and point its `href` at
+  `projects.html#your-id`.
+- **Change what I'm reading:** edit the `.pile` books in `index.html` and `about.html`, and the
+  "Reading now" text in `script.js` (search for `isPile`).
+- **Swap the resume:** replace `resume.pdf` with a file of the same name.
 
-- **Link out**: keep your research/hackathon code in its own separate GitHub repo, and
-  just link to it from `projects.html` (I've left `project-links` spots ready for this —
-  add `<a href="https://github.com/you/repo-name">View code</a>` inside a project block).
-- **Embed a folder**: create a `projects/` folder inside this portfolio repo, and put a
-  trimmed-down version of each project inside (code + a short `README.md` per project),
-  then link to `projects/roadway-rag/` etc. Good if you want everything in one place.
+## Updating
 
-Either way, the easiest path from VS Code:
-1. In VS Code, open the project folder.
-2. Install the **GitHub Pull Requests and Issues** extension, or just use VS Code's
-   built-in Source Control tab (the icon with branching lines).
-3. Click "Publish to GitHub" — VS Code will create a new repo for you and push the code,
-   or you can push into a subfolder of this portfolio repo if you'd rather.
-4. Copy the resulting repo URL into `projects.html` where marked.
-
-If you'd rather just hand me the files directly in this chat, I can write proper project
-write-ups and wire up the links myself — just share them whenever you're ready.
-
-## 3. Things still marked "edit me"
-
-- `projects.html` — the hackathon project section (title, event, description, tags)
-- `contact.html` — LinkedIn/GitHub links (commented out until you add them), and a
-  `resume.pdf` file if you want the download button to work
-- Anywhere you see a dashed gold box — that's a placeholder note to yourself
-
-I intentionally left your phone number off the public site — the resume version is fine
-for applications, but I'd avoid publishing a phone number on a page anyone on the internet
-can find. Easy to add back if you disagree.
+Edit in GitHub's web editor (press `.` on the repo page) or locally, then commit to `main`.
+GitHub Pages republishes within a minute or two. Animations respect the visitor's
+"reduce motion" setting.
