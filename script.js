@@ -1,4 +1,4 @@
-/* april.os: window manager and little apps. Plain JS, no dependencies. */
+/* april.os: window manager, taskbar, reading widget, profile tabs. The toys inside windows live in toys.js. Plain JS, no dependencies. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -46,6 +46,7 @@
     y = Math.max(12, Math.min(y, dh - 140));
     w.style.left = `${x}px`;
     w.style.top = `${y}px`;
+    if (!isPhone()) w.style.maxHeight = `${dh - y - 10}px`; // keep the bottom edge above the taskbar
   }
 
   function focus(w) {
@@ -80,6 +81,7 @@
     taskButton(w);
     focus(w);
     w.dispatchEvent(new CustomEvent('win:open'));
+    if (w.classList.contains('widget') && isPhone() && wasHidden) w.scrollIntoView({ block: 'center' });
     if (!w.classList.contains('widget')) history.replaceState(null, '', `#${id}`);
     closeStart();
   }
@@ -182,27 +184,6 @@
   $('[data-p="prev"]', reading).addEventListener('click', () => { bi = (bi + BOOKS.length - 1) % BOOKS.length; showBook(); });
   $('[data-p="next"]', reading).addEventListener('click', () => { bi = (bi + 1) % BOOKS.length; showBook(); });
 
-  /* ---------- Projects explorer ---------- */
-  const files = $$('.files button');
-  const docs = $$('.preview article');
-  const select = (btn) => {
-    files.forEach((f) => f.setAttribute('aria-selected', String(f === btn)));
-    docs.forEach((d) => { d.hidden = d.dataset.doc !== btn.dataset.file; });
-  };
-  files.forEach((f) => f.addEventListener('click', () => select(f)));
-  select(files[0]);
-  $$('.folders button').forEach((b) => b.addEventListener('click', () => {
-    const cat = b.dataset.filter;
-    $$('.folders button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    let first = null;
-    files.forEach((f) => {
-      const show = cat === 'all' || f.dataset.cat.split(' ').includes(cat);
-      f.parentElement.hidden = !show;
-      if (show && !first) first = f;
-    });
-    if (first) select(first);
-  }));
-
   /* ---------- Profile tabs ---------- */
   const tabs = $$('[role="tab"]');
   const pick = (t) => {
@@ -223,149 +204,6 @@
     });
   });
   pick(tabs[0]);
-
-  /* ---------- Bookshelf ---------- */
-  const spines = $$('.spine');
-  spines.forEach((s) => s.addEventListener('click', () => {
-    const [title, author, status] = s.dataset.book.split('|');
-    spines.forEach((x) => x.setAttribute('aria-pressed', String(x === s)));
-    $('[data-b="title"]').textContent = title;
-    $('[data-b="author"]').textContent = `by ${author}`;
-    $('[data-b="status"]').textContent = status === 'reading now' ? '♪ on the nightstand right now' : '✿ all-time favorite';
-  }));
-
-  /* ---------- Violin (Karplus–Strong plucked strings) ---------- */
-  let audio = null;
-  const pluck = (freq) => {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    audio = audio || new Ctx();
-    const sr = audio.sampleRate;
-    const len = Math.floor(sr * 1.8);
-    const buf = audio.createBuffer(1, len, sr);
-    const out = buf.getChannelData(0);
-    const period = Math.round(sr / freq);
-    const ring = new Float32Array(period).map(() => Math.random() * 2 - 1);
-    for (let i = 0; i < len; i++) {
-      const j = i % period;
-      out[i] = ring[j];
-      ring[j] = 0.996 * 0.5 * (ring[j] + ring[(j + 1) % period]);
-    }
-    const src = audio.createBufferSource();
-    const gain = audio.createGain();
-    gain.gain.value = 0.28;
-    src.buffer = buf;
-    src.connect(gain).connect(audio.destination);
-    src.start();
-  };
-  const strings = $$('.strings button');
-  const play = (b) => {
-    pluck(Number(b.dataset.note));
-    b.classList.remove('ring');
-    void b.offsetWidth;
-    b.classList.add('ring');
-  };
-  strings.forEach((b) => {
-    b.addEventListener('click', () => play(b));
-    b.addEventListener('pointerenter', (e) => { if (e.buttons === 1) play(b); }); // strum by dragging
-  });
-  document.addEventListener('keydown', (e) => {
-    if ($('#violin').hidden || e.target.closest('input, textarea')) return;
-    const b = strings.find((s) => s.dataset.key === e.key.toLowerCase());
-    if (b) play(b);
-  });
-
-  /* ---------- k-means playground ---------- */
-  const km = $('[data-kmeans]');
-  const canvas = $('canvas', km);
-  const ctx = canvas.getContext('2d');
-  const status = $('[data-km="status"]', km);
-  const K = 3;
-  const COLORS = ['#1E9A9A', '#A8714B', '#E0A93B'];
-  let pts = []; let cents = []; let labels = []; let iter = 0; let timer = 0; let dims = { w: 520, h: 240 };
-  const size = () => {
-    const dpr = window.devicePixelRatio || 1;
-    dims = { w: canvas.clientWidth || 520, h: canvas.clientHeight || 240 };
-    canvas.width = Math.round(dims.w * dpr);
-    canvas.height = Math.round(dims.h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  const gauss = () => { let u = 0; let v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-  const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
-  const draw = () => {
-    const { w, h } = dims;
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(159,218,211,0.35)';
-    for (let x = 10; x < w; x += 20) for (let y = 10; y < h; y += 20) { ctx.beginPath(); ctx.arc(x, y, 1.6, 0, 7); ctx.fill(); }
-    pts.forEach((p, i) => {
-      ctx.fillStyle = labels.length ? COLORS[labels[i]] : '#B9A28C';
-      ctx.beginPath(); ctx.arc(p[0] * w, p[1] * h, 4, 0, 7); ctx.fill();
-    });
-    cents.forEach((c, k) => {
-      const x = c[0] * w; const y = c[1] * h;
-      ctx.font = '22px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#fff'; ctx.fillText('✿', x + 1, y + 1);
-      ctx.fillStyle = COLORS[k]; ctx.fillText('✿', x, y);
-    });
-  };
-  const scatter = () => {
-    pts = [];
-    for (let c = 0; c < K; c++) {
-      const cx = 0.18 + c * 0.32 + (Math.random() - 0.5) * 0.12;
-      const cy = 0.25 + Math.random() * 0.5;
-      for (let i = 0; i < 24; i++) pts.push([Math.min(0.97, Math.max(0.03, cx + gauss() * 0.07)), Math.min(0.95, Math.max(0.05, cy + gauss() * 0.1))]);
-    }
-    cents = []; labels = []; iter = 0;
-    status.textContent = 'k = 3 · ready';
-    draw();
-  };
-  const seed = () => {
-    cents = [pts[Math.floor(Math.random() * pts.length)].slice()];
-    while (cents.length < K) {
-      const dist = pts.map((p) => Math.min(...cents.map((c) => d2(p, c))));
-      let r = Math.random() * dist.reduce((a, b) => a + b, 0);
-      let i = 0;
-      while ((r -= dist[i]) > 0 && i < pts.length - 1) i++;
-      cents.push(pts[i].slice());
-    }
-  };
-  const step = () => {
-    labels = pts.map((p) => cents.reduce((best, c, k) => (d2(p, c) < d2(p, cents[best]) ? k : best), 0));
-    let moved = 0;
-    cents = cents.map((c, k) => {
-      const mine = pts.filter((_, i) => labels[i] === k);
-      if (!mine.length) return c;
-      const n = [mine.reduce((s, p) => s + p[0], 0) / mine.length, mine.reduce((s, p) => s + p[1], 0) / mine.length];
-      moved += Math.sqrt(d2(n, c));
-      return n;
-    });
-    iter++;
-    status.textContent = `k = 3 · iteration ${iter}`;
-    draw();
-    return moved > 1e-4;
-  };
-  $('[data-km="step"]', km).addEventListener('click', () => {
-    clearInterval(timer);
-    if (pts.length < K) return;
-    seed(); labels = []; iter = 0; draw();
-    timer = setInterval(() => { if (!step() || iter > 25) { clearInterval(timer); status.textContent += ' · converged ✿'; } }, reduced ? 120 : 500);
-  });
-  $('[data-km="reset"]', km).addEventListener('click', () => { clearInterval(timer); scatter(); });
-  canvas.addEventListener('click', (e) => {
-    const r = canvas.getBoundingClientRect();
-    pts.push([(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]);
-    if (cents.length) step(); else draw();
-  });
-  $('#kmeans').addEventListener('win:open', () => { size(); if (!pts.length) scatter(); else draw(); });
-
-  /* ---------- Mail: compose opens the visitor's email app ---------- */
-  $('[data-compose]').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const f = e.currentTarget;
-    const subject = encodeURIComponent(f.subject.value || 'hi April!');
-    const body = encodeURIComponent(f.body.value || '');
-    window.location.href = `mailto:aprilz@wustl.edu?subject=${subject}&body=${body}`;
-  });
 
   /* ---------- Sparkle trail (mouse only) ---------- */
   if (!reduced && matchMedia('(pointer: fine)').matches) {
