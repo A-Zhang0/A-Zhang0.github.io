@@ -276,36 +276,7 @@ p { margin: 0 0 0.8em; }
 }
 .controls button:active { transform: translateY(2px); box-shadow: none; }
 
-/* ---------- Explorer ---------- */
-.explorer { padding: 0; display: flex; flex-direction: column; min-height: 0; }
-.toolbar {
-  display: flex; flex-wrap: wrap; gap: 4px 10px;
-  padding: 6px 14px;
-  background: repeating-linear-gradient(90deg, var(--cream-2) 0 10px, #EFDFC3 10px 20px);
-  border-bottom: 2px solid var(--brown);
-}
-.toolbar .sys { margin: 0; font-size: 1.05rem; }
-.ex-grid { display: grid; grid-template-columns: 150px 210px 1fr; min-height: 0; flex: 1; }
-.folders, .files { border-right: 2px dashed rgba(107,66,38,0.35); padding: 10px 8px; margin: 0; overflow: auto; }
-.folders { display: flex; flex-direction: column; gap: 3px; background: rgba(159,218,211,0.18); }
-.folders button, .files button {
-  text-align: left;
-  border: none;
-  background: none;
-  padding: 5px 8px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: var(--ink);
-  width: 100%;
-}
-.folders button:hover, .files button:hover { background: rgba(30,154,154,0.12); }
-.folders button[aria-pressed="true"] { background: var(--butter); box-shadow: inset 0 0 0 2px var(--brown); }
-.files { list-style: none; }
-.files li[hidden] { display: none; }
-.files button { font-family: var(--pixel); font-size: 1.1rem; font-weight: 400; }
-.files button[aria-selected="true"] { background: var(--teal); color: #fff; }
+/* ---------- Project notes ---------- */
 .preview { padding: 16px 18px; overflow: auto; }
 .preview h3 { font-size: 1.6rem; margin-bottom: 4px; }
 .meta { font-style: italic; color: var(--ink-soft); font-size: 0.9rem; }
@@ -357,7 +328,7 @@ p { margin: 0 0 0.8em; }
 .entries i { color: var(--ink-soft); }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .badges span {
-  width: 88px; height: 31px;
+  min-width: 88px; height: 31px; padding-right: 7px; white-space: nowrap;
   display: grid;
   grid-template-columns: 26px 1fr;
   align-items: center;
@@ -424,38 +395,6 @@ p { margin: 0 0 0.8em; }
 }
 .card-note b { font-family: var(--display); font-size: 1.4rem; font-weight: 400; color: var(--brown); }
 .card-note em { font-family: var(--pixel); font-style: normal; font-size: 1.1rem; color: var(--teal-d); }
-
-/* ---------- Violin ---------- */
-.strings {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  height: 190px;
-  margin: 8px 30px 14px;
-  border-radius: 40px 40px 18px 18px;
-  background: radial-gradient(rgba(255,255,255,0.18) 20%, transparent 21%) 0 0 / 14px 14px, linear-gradient(180deg, #B97E52, var(--brown-l) 60%, #8A5636);
-  border: 2.5px solid var(--brown);
-  box-shadow: inset 0 0 0 6px rgba(255,255,255,0.12);
-}
-.strings button { position: relative; border: none; background: none; cursor: pointer; display: flex; justify-content: center; }
-.strings i {
-  position: absolute; top: 10px; bottom: 26px;
-  width: calc(1.5px + var(--w, 1px));
-  background: linear-gradient(90deg, #E9E1D3, #fff, #B8AE9E);
-  border-radius: 2px;
-}
-.strings button:nth-child(1) i { --w: 2.5px; }
-.strings button:nth-child(2) i { --w: 2px; }
-.strings button:nth-child(3) i { --w: 1.2px; }
-.strings span { position: absolute; bottom: 4px; font-family: var(--pixel); color: var(--cream); font-size: 1.15rem; }
-.strings button.ring i { animation: wobble 0.5s linear; }
-.strings button:hover i { box-shadow: 0 0 8px #fff; }
-@keyframes wobble {
-  0%, 100% { transform: translateX(0); }
-  10% { transform: translateX(-3px); } 20% { transform: translateX(3px); }
-  30% { transform: translateX(-2px); } 40% { transform: translateX(2px); }
-  55% { transform: translateX(-1px); } 70% { transform: translateX(1px); }
-}
 
 /* ---------- k-means ---------- */
 .kmeans canvas { width: 100%; height: 240px; border: 2px solid var(--brown); border-radius: 10px; background: #fff; display: block; cursor: crosshair; }
@@ -586,7 +525,7 @@ p { margin: 0 0 0.8em; }
 @keyframes sparkle { to { transform: translateY(18px) scale(0.3) rotate(90deg); opacity: 0; } }
 
 /* ---------- No-JS fallback: windows just stack ---------- */
-html:not(.js) .win[hidden] { display: block; }
+html:not(.js) .win[hidden], html:not(.js) article[hidden], html:not(.js) .tabpanel[hidden] { display: block; }
 html:not(.js) .desktop { display: grid; gap: 18px; padding-bottom: 80px; }
 html:not(.js) .icons { height: auto; grid-auto-flow: row; grid-template-columns: repeat(auto-fill, 96px); grid-template-rows: none; width: auto; }
 html:not(.js) .sticky { position: static; }
@@ -612,11 +551,6 @@ html:not(.js) .sticky { position: static; }
   .win-btns button[data-act="close"] { width: 30px; height: 30px; }
   .welcome { grid-template-columns: 1fr; }
   .frame { width: 170px; margin: 0 auto; }
-  .ex-grid { grid-template-columns: 1fr; }
-  .folders { flex-direction: row; flex-wrap: wrap; border-right: none; border-bottom: 2px dashed rgba(107,66,38,0.35); }
-  .folders button { width: auto; }
-  .files { border-right: none; border-bottom: 2px dashed rgba(107,66,38,0.35); display: flex; flex-wrap: wrap; gap: 4px; }
-  .files button { width: auto; }
   .shelf { overflow-x: auto; }
   .tasks { display: none; }
   .tray .visits { display: none; }

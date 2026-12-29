@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Glass+Antiqua&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=VT323&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="toys.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -33,6 +34,14 @@
     <button class="icon" data-open="projects" type="button">
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18a5 5 0 0 1 5-5h14l6 6h22a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z" fill="#1E9A9A" stroke="#6B4226" stroke-width="3"/><path d="M6 26h52" stroke="#6B4226" stroke-width="3"/><circle cx="20" cy="40" r="3" fill="#FBF3E4"/><circle cx="32" cy="40" r="3" fill="#FBF3E4"/><circle cx="44" cy="40" r="3" fill="#FBF3E4"/></svg>
       <span>projects</span>
+    </button>
+    <button class="icon" data-open="stack" type="button">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="54" rx="28" ry="6" fill="#9FDAD3" stroke="#6B4226" stroke-width="3"/><g fill="#E0A93B" stroke="#6B4226" stroke-width="3"><rect x="11" y="42" width="42" height="11" rx="5.5"/><rect x="13" y="31" width="38" height="11" rx="5.5"/><rect x="11" y="20" width="42" height="11" rx="5.5"/></g><path d="M18 20c2-6 24-6 28 0v7c0 4-5 4-5 0-1-4-6-2-6 2 0 5-6 5-6 0 0-4-4-5-5-1s-6 3-6-2z" fill="#A8714B"/><rect x="26" y="9" width="13" height="9" rx="2" fill="#FFF3B8" stroke="#6B4226" stroke-width="3"/></svg>
+      <span>my stack</span>
+    </button>
+    <button class="icon" data-open="streets" type="button">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="6" fill="#14202E" stroke="#6B4226" stroke-width="3"/><path d="M26 52L31 22h3l5 30z" fill="#9FDAD3"/><path d="M12 36h40" stroke="#9FDAD3" stroke-width="2" stroke-dasharray="4 3"/><rect x="42" y="16" width="10" height="24" rx="4" fill="#000" stroke="#F4C95D" stroke-width="2"/><circle cx="47" cy="22" r="2.4" fill="#DC2626"/><circle cx="47" cy="28" r="2.4" fill="#FBBF24"/><circle cx="47" cy="34" r="2.4" fill="#10B981"/></svg>
+      <span>streets.mov</span>
     </button>
     <button class="icon" data-open="about" type="button">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="40" height="52" rx="4" fill="#FBF3E4" stroke="#6B4226" stroke-width="3"/><path d="M20 20h24M20 29h24M20 38h16" stroke="#1E9A9A" stroke-width="3" stroke-linecap="round"/><path d="M40 46l4 4 8-10" stroke="#A8714B" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
@@ -67,8 +76,13 @@
   <!-- ===== Welcome ===== -->
   <section class="win" id="welcome" data-title="hello!.txt" data-x="34%" data-y="7%" data-w="560" aria-labelledby="welcome-h">
     <div class="win-body welcome">
-      <div class="frame">
-        <img src="assets/headshot.jpg" width="700" height="788" alt="April Zhang smiling under the archways of WashU's Danforth Campus.">
+      <div class="booth">
+        <div class="frame">
+          <img src="assets/headshot.jpg" width="700" height="788" draggable="false" alt="April Zhang smiling under the archways of WashU's Danforth Campus.">
+          <div class="stuck" aria-hidden="true"></div>
+        </div>
+        <div class="stickers" role="group" aria-label="Decorate the photo with stickers"></div>
+        <p class="hint">decorate me!</p>
       </div>
       <div>
         <p class="sys">~ welcome to april.os ~</p>
@@ -77,6 +91,7 @@
         <p class="small">Off-screen: classical violin, figure skating, and a to-read pile that grows faster than I clear it.</p>
         <div class="chips">
           <button type="button" class="pill teal" data-open="projects">see my projects</button>
+          <button type="button" class="pill" data-open="stack">my stack 🥞</button>
           <button type="button" class="pill" data-open="contact">say hi ✉</button>
         </div>
         <p class="hint">psst: the icons on the desktop open things. windows drag by their title bars.</p>
@@ -102,30 +117,13 @@
   </section>
 
   <!-- ===== Projects: file explorer ===== -->
-  <section class="win" id="projects" data-title="C:\april\projects" data-x="20%" data-y="12%" data-w="780" hidden aria-label="Projects">
-    <div class="win-body explorer">
-      <div class="toolbar">
-        <span class="sys">7 items</span>
-        <span class="sys">· 3 rulebooks indexed · 77.5% MNIST accuracy · 1 hackathon weekend</span>
-      </div>
-      <div class="ex-grid">
-        <div class="folders" role="group" aria-label="Filter projects">
-          <button type="button" data-filter="all" aria-pressed="true">📁 everything</button>
-          <button type="button" data-filter="research" aria-pressed="false">📁 research</button>
-          <button type="button" data-filter="ai" aria-pressed="false">📁 ai &amp; data</button>
-          <button type="button" data-filter="hardware" aria-pressed="false">📁 hardware</button>
-          <button type="button" data-filter="team" aria-pressed="false">📁 team builds</button>
-          <button type="button" data-filter="coursework" aria-pressed="false">📁 coursework</button>
+  <section class="win" id="projects" data-title="project arcade" data-x="18%" data-y="3%" data-w="900" hidden aria-label="Projects">
+    <div class="win-body arcade">
+      <div class="tvrow">
+        <div class="tv">
+          <div class="tv-screen"></div>
+          <div class="tv-base"><span class="led" aria-hidden="true"></span><span class="slot" aria-hidden="true"></span><span class="tv-name">aprilstation 2</span><button type="button" data-tv="reset">reset</button></div>
         </div>
-        <ul class="files" role="listbox" aria-label="Project files">
-          <li><button type="button" role="option" data-file="rag" data-cat="research ai">🛣️ roadway_rag.py</button></li>
-          <li><button type="button" role="option" data-file="devfest" data-cat="team">🧳 devfest_planner.app</button></li>
-          <li><button type="button" role="option" data-file="capacity" data-cat="ai team">🤖 capacity_stl.agent</button></li>
-          <li><button type="button" role="option" data-file="florasense" data-cat="ai team">🌱 florasense.java</button></li>
-          <li><button type="button" role="option" data-file="mnist" data-cat="coursework ai">✏️ kmeans_mnist.m</button></li>
-          <li><button type="button" role="option" data-file="spooling" data-cat="research hardware">🎞️ spooling_station.ino</button></li>
-          <li><button type="button" role="option" data-file="optics" data-cat="coursework">🔍 optics_matrix.m</button></li>
-        </ul>
         <div class="preview" aria-live="polite">
           <article data-doc="rag">
             <h3>Roadway Compliance RAG System</h3>
@@ -160,7 +158,7 @@
             <p class="tags"><span>MATLAB</span><span>Unsupervised learning</span><span>k-means++</span></p>
             <p>A handwritten-digit classifier built on k-means from scratch, with no built-in clustering allowed. We used k-means++ style seeding for 40 centroids, labeled each cluster by majority vote, and flagged outliers more than two standard deviations from their centroid.</p>
             <p>The result was 77.5% accuracy on a 200-image test set. Ones and twos were easy; fives and eights got confused the most.</p>
-            <p class="links"><button type="button" class="linkish" data-open="kmeans">open the tiny live demo ↗</button></p>
+            <p class="links"><button type="button" class="linkish" data-open="kmeans">see k-means herd some sheep ↗</button></p>
           </article>
           <article data-doc="spooling" hidden>
             <h3>Automated Thin-Film Spooling Station</h3>
@@ -177,11 +175,57 @@
           </article>
         </div>
       </div>
+      <p class="sys cart-hint">drag a cartridge into the console (or just click it)</p>
+      <div class="carts" role="group" aria-label="Project cartridges">
+        <button type="button" class="cart" data-file="rag" style="--c:#1E9A9A"><span class="cart-label"><i aria-hidden="true">🛣️</i>road inspector</span></button>
+        <button type="button" class="cart" data-file="devfest" style="--c:#E0A93B"><span class="cart-label"><i aria-hidden="true">🧳</i>trip slots</span></button>
+        <button type="button" class="cart" data-file="capacity" style="--c:#A8714B"><span class="cart-label"><i aria-hidden="true">🤖</i>errand bot</span></button>
+        <button type="button" class="cart" data-file="florasense" style="--c:#5E9C5A"><span class="cart-label"><i aria-hidden="true">🌱</i>name that plant</span></button>
+        <button type="button" class="cart" data-file="mnist" style="--c:#0E5E63"><span class="cart-label"><i aria-hidden="true">✏️</i>digit guesser</span></button>
+        <button type="button" class="cart" data-file="spooling" style="--c:#D98A6A"><span class="cart-label"><i aria-hidden="true">🎞️</i>film winder</span></button>
+        <button type="button" class="cart" data-file="optics" style="--c:#6B4226"><span class="cart-label"><i aria-hidden="true">🔍</i>lens lab</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stack: pancakes ===== -->
+  <section class="win" id="stack" data-title="my stack" data-x="26%" data-y="4%" data-w="800" hidden aria-label="My tech stack">
+    <div class="win-body stackwin">
+      <div class="kitchen">
+        <p class="sys">a full stack. click a pancake.</p>
+        <div class="cakes"></div>
+        <div class="plate" aria-hidden="true"></div>
+        <p class="sys">still cooking (what I&rsquo;m learning now)</p>
+        <div class="pan"><div class="pan-in" role="group" aria-label="Learning now"><button type="button" data-why="JavaScript, but it catches my typos before users do.">TypeScript</button><button type="button" data-why="for interfaces bigger than one window.">React</button><button type="button" data-why="so data has a home that is not a CSV.">PostgreSQL</button><button type="button" data-why="so &quot;works on my machine&quot; works on yours.">Docker</button><button type="button" data-why="to go from using models to training them.">PyTorch</button><button type="button" data-why="to put all of it somewhere real.">AWS</button></div></div>
+        <p class="tip" data-pan aria-live="polite">poke something in the pan.</p>
+      </div>
+      <div class="order" aria-live="polite">
+          <article class="layer" data-layer="web"><h3>web</h3><p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>REST APIs</span><span>dashboards</span></p><p>Full-stack work on CiviCAD, the FloraSense analytics dashboard, and half of a hackathon app.</p><p><button type="button" class="pill" data-open="streets">see the landing page concept ↗</button></p></article>
+          <article class="layer" data-layer="ai"><h3>ai + data</h3><p class="tags"><span>LangChain</span><span>ChromaDB</span><span>Gemini API</span><span>RAG</span><span>prompt testing</span><span>k-means</span></p><p>A retrieval pipeline that reads three road rulebooks and cites the exact rule, plus a digit classifier with no clustering library.</p><p><button type="button" class="pill" data-open="projects" data-boot="rag">play road inspector ↗</button></p></article>
+          <article class="layer" data-layer="lang"><h3>languages</h3><p class="tags"><span>Python</span><span>Java</span><span>MATLAB</span></p><p>Python for the RAG pipeline, Java for the FloraSense backend, MATLAB for clustering and optics.</p><p><button type="button" class="pill" data-open="projects" data-boot="florasense">play name that plant ↗</button></p></article>
+          <article class="layer" data-layer="hard"><h3>hardware</h3><p class="tags"><span>Arduino</span><span>stepper motors</span><span>CAD</span></p><p>A station that spools thin film for a BU lab, designed, built and presented at a symposium.</p><p><button type="button" class="pill" data-open="projects" data-boot="spooling">play film winder ↗</button></p></article>
+          <article class="layer" data-layer="math"><h3>math underneath</h3><p class="tags"><span>linear algebra</span><span>clustering</span><span>ray optics</span></p><p>A whole camera modeled as 4×4 matrices. The math and financial engineering majors live here too.</p><p><button type="button" class="pill" data-open="projects" data-boot="optics">play lens lab ↗</button></p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Landing page concept: a recording, scrubbed by scrolling ===== -->
+  <section class="win" id="streets" data-title="streets.mov" data-x="22%" data-y="4%" data-w="820" hidden aria-label="Landing page concept">
+    <div class="win-body streets">
+      <div class="reel-scroll" tabindex="0" role="region" aria-label="Scroll to play the recording">
+        <div class="reel-track"><div class="reel-view">
+          <video muted playsinline preload="none" poster="assets/streets-poster.jpg" aria-label="A blueprint of an intersection draws itself, becomes a real street at dusk, and the camera drives through the green light."></video>
+          <span class="reel-hint">scroll to build a street ↓</span>
+        </div></div>
+      </div>
+      <div class="reel-bar" aria-hidden="true"><i></i></div>
+      <div class="kbar"><button type="button" class="pill teal" data-reel>drive it for me ▶</button><output>concept in progress · not launched</output></div>
+      <p>A landing page concept for <b>The Intersection Company</b>, the startup I work with. A blueprint of an intersection draws itself, turns into a real street as you scroll, then you drive through it. The idea and direction are mine, and I built it with Claude in Three.js. This is a recording of the live 3D version.</p>
     </div>
   </section>
 
   <!-- ===== About: tabbed profile ===== -->
-  <section class="win" id="about" data-title="about_me.txt" data-x="12%" data-y="16%" data-w="640" hidden aria-label="About me">
+  <section class="win" id="about" data-title="about_me.txt" data-x="12%" data-y="5%" data-w="720" hidden aria-label="About me">
     <div class="win-body profile">
       <div class="profile-head">
         <div>
@@ -189,21 +233,31 @@
           <h2>April Zhang</h2>
           <p class="mood"><b>mood:</b> caffeinated · <b>reading:</b> Moby-Dick · <b>location:</b> St. Louis / Boston</p>
         </div>
+        <button type="button" class="pill" data-plain aria-pressed="false">just the text</button>
       </div>
       <div class="tabs" role="tablist" aria-label="About sections">
-        <button type="button" role="tab" aria-selected="true" aria-controls="tab-me" id="t-me">about me</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="tab-exp" id="t-exp">experience</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="tab-lead" id="t-lead">leadership</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="tab-skills" id="t-skills">skills</button>
+        <button type="button" role="tab" aria-selected="true" aria-controls="tab-me" id="t-me">⛸ about me</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-exp" id="t-exp">🍄 experience</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-lead" id="t-lead">🎱 leadership</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-skills" id="t-skills">📌 skills</button>
       </div>
       <div class="tabpanel" role="tabpanel" id="tab-me" aria-labelledby="t-me">
+        <p class="sys toy-only">my life story froze over. skate on it to read it.</p>
+        <div class="rink"><div class="rink-text">
         <p>I grew up in Westborough, Massachusetts, founded a Girls Who Code chapter there mostly because I wanted the club I couldn&rsquo;t find, and now study computer science, math, and financial engineering at WashU in St. Louis.</p>
         <p>I like problems that involve both a person and a system, where the hard part isn&rsquo;t just making something work but making it work for whoever has to use it.</p>
         <p>Also true: concertmaster of the MMEA Districts orchestra, co-president and webmaster of my high school&rsquo;s Tri-M Music Honor Society, NHS treasurer, and winner of a business case competition against 200 people, mostly because I like turning a messy problem into a clean story.</p>
+        </div><canvas class="toy-only" aria-hidden="true"></canvas><span class="skate toy-only" aria-hidden="true">⛸️</span></div>
+        <p class="toy-only"><button type="button" class="pill" data-rink="freeze">send the zamboni</button></p>
       </div>
       <div class="tabpanel" role="tabpanel" id="tab-exp" aria-labelledby="t-exp" hidden>
+        <div class="toy-only quest">
+          <canvas tabindex="0" role="application" aria-label="Side-scrolling game. Arrow keys to run, space to jump into the job blocks."></canvas>
+          <div class="pad"><button type="button" data-k="left" aria-label="Run left">◀</button><button type="button" data-k="right" aria-label="Run right">▶</button><span class="sys" data-q="count"></span><button type="button" class="jump" data-k="up">jump!</button></div>
+          <div class="loot" aria-live="polite"><p class="sys">run with the arrow keys, jump with space, and bonk every block.</p></div>
+        </div>
         <ol class="entries">
-          <li><span class="date">fall 2026 – now</span><b>Voluntary Research Collaborator, Software Engineering</b><i>The Intersection Company</i>Full-stack work on CiviCAD, the company&rsquo;s engineering product and website, building on my summer compliance research.</li>
+          <li><span class="date">fall 2026 – now</span><b>Voluntary Research Collaborator, Software Engineering</b><i>The Intersection Company</i>Full-stack work on CiviCAD, the company&rsquo;s engineering product and website, building on my summer compliance research. <button type="button" class="linkish" data-open="streets">watch the landing page concept ↗</button></li>
           <li><span class="date">fall 2026 – now</span><b>Consultant</b><i>CYC: Consult Your Community, WashU</i>Consulting for Kivindyo Engineering through WashU&rsquo;s student consulting organization.</li>
           <li><span class="date">jun – aug 2026</span><b>Researcher / Intern</b><i>The Intersection Company &amp; WPI Lab Research</i>Built a RAG system for roadway compliance evaluation: experiment design, the core pipeline, and validation against real cases.</li>
           <li><span class="date">jun – aug 2026</span><b>Researcher / Intern</b><i>Holy Cross University Lab Research</i>Reviewed related papers to shape Professor Lin&rsquo;s research directions and led a new system for tracking information across the team.</li>
@@ -211,6 +265,10 @@
         </ol>
       </div>
       <div class="tabpanel" role="tabpanel" id="tab-lead" aria-labelledby="t-lead" hidden>
+        <div class="toy-only gacha">
+          <div class="machine"><div class="globe" aria-hidden="true"></div><div class="mbody"><button type="button" class="knob" aria-label="Turn the knob to get a capsule"><i></i></button><div class="chute" aria-hidden="true"></div></div></div>
+          <div class="prize"><p class="sys" data-g="count">turn the knob!</p><div class="loot" aria-live="polite"></div><div class="caps" role="group" aria-label="Capsules you have opened"></div></div>
+        </div>
         <ol class="entries">
           <li><span class="date">fall 2026 – now</span><b>Developer, Capacity STL</b><i>Google Developer Group</i>Software engineering on AI agents.</li>
           <li><span class="date">jan – fall 2026</span><b>Developer, FloraSense</b><i>Google Developer Group</i>Backend logic, data processing, and an analytics dashboard in Java.</li>
@@ -220,6 +278,9 @@
         </ol>
       </div>
       <div class="tabpanel" role="tabpanel" id="tab-skills" aria-labelledby="t-skills" hidden>
+        <div class="toy-only"><p class="sys">grab the pins and throw them around. teal ones are skills, brown ones are interests.</p>
+          <div class="pinbox" aria-hidden="true"></div>
+          <p><button type="button" class="pill teal" data-pins="shake">shake the box</button> <button type="button" class="pill" data-pins="grav">turn off gravity</button></p></div>
         <p class="sys">skills</p>
         <div class="badges">
           <span data-i="🐍">Python</span><span data-i="☕">Java</span><span data-i="∑">MATLAB</span><span data-i="⚙">CAD</span><span data-i="中">Mandarin</span><span data-i="☺">teamwork</span>
@@ -233,9 +294,10 @@
   </section>
 
   <!-- ===== Bookshelf ===== -->
-  <section class="win" id="books" data-title="bookshelf" data-x="40%" data-y="30%" data-w="520" hidden aria-label="Bookshelf">
+  <section class="win" id="books" data-title="bookshelf" data-x="36%" data-y="4%" data-w="560" hidden aria-label="Bookshelf">
     <div class="win-body shelfwin">
-      <p class="sys">click a book ✿</p>
+      <div class="popup" hidden><button type="button" class="pill popclose">close book</button><div class="stage"></div></div>
+      <p class="sys shelf-hint">every one of these is a pop-up book. pull one out ✿</p>
       <div class="shelf">
         <button type="button" class="spine" style="--c:#1E9A9A;--h:150px" data-book="Anna Karenina|Leo Tolstoy|all-time favorite">Anna Karenina</button>
         <button type="button" class="spine" style="--c:#A8714B;--h:122px" data-book="Perfume|Patrick Süskind|all-time favorite">Perfume</button>
@@ -252,28 +314,25 @@
   </section>
 
   <!-- ===== Violin ===== -->
-  <section class="win" id="violin" data-title="violin.exe" data-x="55%" data-y="22%" data-w="380" hidden aria-label="Playable violin">
+  <section class="win" id="violin" data-title="violin.exe" data-x="52%" data-y="4%" data-w="420" hidden aria-label="Playable violin">
     <div class="win-body violin">
-      <p class="sys">pluck the strings (or press G, D, A, E)</p>
-      <div class="strings">
-        <button type="button" data-note="196" data-key="g" aria-label="G string"><i></i><span>G</span></button>
-        <button type="button" data-note="293.66" data-key="d" aria-label="D string"><i></i><span>D</span></button>
-        <button type="button" data-note="440" data-key="a" aria-label="A string"><i></i><span>A</span></button>
-        <button type="button" data-note="659.25" data-key="e" aria-label="E string"><i></i><span>E</span></button>
-      </div>
-      <p class="small">I play classical violin (I was concertmaster of the MMEA Districts orchestra). This one is synthesized right in your browser.</p>
+      <p class="sys">drag on a string to bow it. slide down for higher notes.</p>
+      <canvas class="fiddle" role="img" aria-label="Playable violin fingerboard with four strings. Keys G, D, A and E pluck them."></canvas>
+      <div class="kbar"><button type="button" class="pill teal" data-v="learn">teach me a song</button><output data-v="say">G · D · A · E also work on your keyboard</output></div>
+      <p class="small">I play classical violin (I was concertmaster of the MMEA Districts orchestra). This one is synthesized in your browser.</p>
     </div>
   </section>
 
   <!-- ===== k-means ===== -->
-  <section class="win" id="kmeans" data-title="kmeans.exe" data-x="30%" data-y="26%" data-w="560" hidden aria-label="K-means demo">
+  <section class="win" id="kmeans" data-title="kmeans.exe" data-x="28%" data-y="10%" data-w="600" hidden aria-label="K-means demo">
     <div class="win-body">
-      <p class="sys">a tiny version of my MNIST class project: click to add points, then run</p>
+      <p class="sys">k-means, but sheep. drag a flag, click the grass to add a sheep, or let the algorithm herd them.</p>
       <div class="kmeans" data-kmeans>
-        <canvas width="520" height="240" role="img" aria-label="Interactive k-means demo"></canvas>
+        <canvas role="img" aria-label="Interactive k-means demo: sheep take the color of the nearest flag"></canvas>
         <div class="kbar">
-          <button type="button" class="pill teal" data-km="step">run k-means</button>
-          <button type="button" class="pill" data-km="reset">new points</button>
+          <button type="button" class="pill teal" data-km="step">herd them</button>
+          <button type="button" class="pill" data-km="reset">new flock</button>
+          <span class="kpick"><button type="button" class="pill" data-km="less" aria-label="One flag fewer">−</button><button type="button" class="pill" data-km="more" aria-label="One more flag">+</button></span>
           <output data-km="status">k = 3</output>
         </div>
       </div>
@@ -281,15 +340,17 @@
   </section>
 
   <!-- ===== Contact: mail ===== -->
-  <section class="win" id="contact" data-title="new message" data-x="46%" data-y="14%" data-w="470" hidden aria-label="Contact">
+  <section class="win" id="contact" data-title="new message" data-x="46%" data-y="3%" data-w="490" hidden aria-label="Contact">
     <div class="win-body mail">
+      <p class="madlib">Hi April! I&rsquo;m a <button type="button" data-mad="who"></button> and I <button type="button" data-mad="feel"></button> want to talk about <button type="button" data-mad="what"></button>. Also, <button type="button" data-mad="ps"></button></p>
+      <p class="madrow"><button type="button" class="pill" data-mad="spin">🎲 shuffle</button> <button type="button" class="pill" data-mad="use">use this letter ↓</button></p>
       <form class="compose" data-compose>
         <label><span>to:</span><input type="text" value="aprilz@wustl.edu" readonly></label>
         <label><span>subject:</span><input type="text" name="subject" placeholder="hi April!"></label>
         <textarea name="body" rows="5" aria-label="Message" placeholder="research, projects, book recommendations..."></textarea>
         <div class="send-row">
           <button type="submit" class="pill teal">send ✉</button>
-          <span class="small">opens your email app</span>
+          <span class="small">folds it into a plane, then opens your email app</span>
         </div>
       </form>
       <ul class="links">
@@ -308,6 +369,7 @@
   <button type="button" class="start" aria-expanded="false" aria-controls="startmenu">✿ start</button>
   <div class="tasks" aria-label="Open windows"></div>
   <div class="tray">
+    <button type="button" class="xr" data-xray aria-pressed="false" title="Show the tech behind each window">x-ray</button>
     <span class="visits" title="Counted in your browser only">visits <b>00001</b></span>
     <span class="clock" aria-label="Time in St. Louis">--:--</span>
   </div>
@@ -316,16 +378,22 @@
     <ul>
       <li><button type="button" data-open="welcome">👋 hello!</button></li>
       <li><button type="button" data-open="projects">📁 projects</button></li>
+      <li><button type="button" data-open="stack">🥞 my stack</button></li>
+      <li><button type="button" data-open="streets">🚦 streets.mov</button></li>
       <li><button type="button" data-open="about">📝 about me</button></li>
       <li><button type="button" data-open="books">📚 bookshelf</button></li>
       <li><button type="button" data-open="violin">🎻 violin.exe</button></li>
       <li><button type="button" data-open="kmeans">✳ kmeans.exe</button></li>
       <li><button type="button" data-open="contact">✉ mail</button></li>
       <li><a href="resume.pdf" target="_blank" rel="noopener">▤ resume.pdf</a></li>
+      <li><button type="button" data-xray aria-pressed="false">🩻 x-ray mode</button></li>
     </ul>
   </div>
 </footer>
 
+<!-- toys first: it listens for windows that script.js opens -->
+<script src="digits.js"></script>
+<script src="toys.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
