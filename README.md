@@ -15,7 +15,7 @@ Everything lives in `index.html`. Each window is a `<section class="win" id="...
 | `projects` | project arcade: seven cartridges, each a small playable version of the project |
 | `stack` | tech stack as pancakes; the frying pan holds what is still being learned |
 | `streets` | recording of the Intersection Company landing page concept, scrubbed by scrolling |
-| `about` | profile tabs: skate-to-reveal, platformer, capsule machine, throwable pins ("just the text" shows the plain version) |
+| `about` | profile tabs: skate-to-reveal, platformer, capsule machine, throwable pins (each tab has a "just read it" switch) |
 | `books` | pop-up books; each spine's `data-book` is `title|author|status`, scenes are in `BOOK` in `toys.js` |
 | `violin` | bowable four-string fingerboard with a song lesson |
 | `kmeans` | k-means herding sheep |
@@ -25,6 +25,8 @@ Everything lives in `index.html`. Each window is a `<section class="win" id="...
 Links like `index.html#projects` open that window directly, and the old `projects.html`,
 `about.html` and `contact.html` redirect there. On phones, the desktop becomes a home screen
 and windows open full-screen.
+
+The sticky note is a to-do list that ticks itself off (`data-todo` in `index.html`, `tickOff` in `toys.js`).
 
 The toys are in `toys.js` and `toys.css`. They read their text from `index.html`, so editing a job,
 role or skill there updates the game too. `digits.js` holds the 40 trained k-means centroids behind

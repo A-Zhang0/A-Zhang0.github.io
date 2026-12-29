@@ -46,6 +46,7 @@
     y = Math.max(12, Math.min(y, dh - 140));
     w.style.left = `${x}px`;
     w.style.top = `${y}px`;
+    if (!isPhone()) w.style.maxHeight = `${dh - y - 10}px`; // keep the bottom edge above the taskbar
   }
 
   function focus(w) {
@@ -80,6 +81,7 @@
     taskButton(w);
     focus(w);
     w.dispatchEvent(new CustomEvent('win:open'));
+    if (w.classList.contains('widget') && isPhone() && wasHidden) w.scrollIntoView({ block: 'center' });
     if (!w.classList.contains('widget')) history.replaceState(null, '', `#${id}`);
     closeStart();
   }

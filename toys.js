@@ -10,6 +10,25 @@
   const C = { teal: '#1E9A9A', deep: '#0E5E63', mint: '#9FDAD3', brown: '#6B4226', tan: '#A8714B', butter: '#F4C95D', cream: '#FBF3E4', ink: '#3A2517', clay: '#D98A6A', green: '#8CBF7F' };
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 
+  /* Sticky note: a to-do list that ticks itself off as visitors play */
+  const todos = $$('[data-todo]'); let ticked = [];
+  try { ticked = JSON.parse(localStorage.getItem('az-todo')) || []; } catch (e) { /* storage blocked */ }
+  const showTodos = () => {
+    todos.forEach((b) => { const on = ticked.includes(b.dataset.todo); b.classList.toggle('done', on); b.setAttribute('aria-label', `${$('span', b).textContent}${on ? ' (done)' : ''}`); });
+    const all = todos.every((b) => ticked.includes(b.dataset.todo));
+    $('.todo-done').textContent = all ? 'you did it all! now say hi ✿' : `${todos.filter((b) => ticked.includes(b.dataset.todo)).length} of ${todos.length} done`;
+    return all;
+  };
+  showTodos();
+  const tickOff = (id) => {
+    if (ticked.includes(id)) return;
+    ticked.push(id); const all = showTodos();
+    try { localStorage.setItem('az-todo', JSON.stringify(ticked)); } catch (e) { /* storage blocked */ }
+    if (reduced) return;
+    const r = $('.sticky').getBoundingClientRect();
+    for (let i = 0; i < (all ? 60 : 14); i++) { const s = el(`<span class="pop-bit" aria-hidden="true">${any(['✿', '✦', '♥'])}</span>`); s.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + 40}px;color:${any([C.teal, C.tan, C.butter])};--x:${rand(-1, 1) * (all ? 420 : 130)}px;--y:${rand(-1, 0.3) * (all ? 420 : 130)}px`; document.body.append(s); setTimeout(() => s.remove(), 1300); }
+  };
+
   /* One shared animation loop. A toy only ticks while its element is on screen. */
   const loops = new Set();
   let prev = 0;
@@ -367,9 +386,14 @@
   $('#projects').addEventListener('win:open', () => { if (!loaded) boot('mnist', true); });
 
   /* ================= ABOUT ================= */
-  const about = $('#about'); const plainB = $('[data-plain]');
-  const setPlain = (on) => { about.classList.toggle('plain', on); plainB.setAttribute('aria-pressed', String(on)); plainB.textContent = on ? 'bring back the toys' : 'just the text'; };
-  plainB.addEventListener('click', () => { setPlain(!about.classList.contains('plain')); refreeze(); });
+  const about = $('#about');
+  // each tab can be played or just read
+  const setMode = (panel, read) => {
+    panel.classList.toggle('plain', read);
+    $$('[data-mode]', panel).forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.mode === 'read') === read)));
+    if (!read && panel.id === 'tab-me') refreeze();
+  };
+  about.addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.closest('.tabpanel'), b.dataset.mode === 'read'); });
 
   /* about me: skate the frost off */
   const rink = $('.rink'); const ice = $('canvas', rink); const skate = $('.skate', rink); let frozen = false; let sk = null; let vx = 0; let vy = 0; let aim = null; let melt = 0; let checkT = 0;
@@ -398,10 +422,10 @@
     sk = n;
     skate.style.transform = `translate(${sk[0] - 15}px,${sk[1] - 26}px) scaleX(${vx < 0 ? 1 : -1}) rotate(${clamp(Math.abs(vx) / 40, 0, 18)}deg)`;
     checkT += dt;
-    if (checkT > 0.6) {
+    if (checkT > 0.3) {
       checkT = 0; const d = ice.getContext('2d').getImageData(0, 0, ice.width, ice.height).data; let gone = 0; let all = 0;
       for (let i = 3; i < d.length; i += 4 * 97) { all++; if (d[i] < 40) gone++; }
-      if (gone / all > 0.72) { melt = 1; ice.style.opacity = 0; ice.style.pointerEvents = 'none'; skate.style.transform = 'translate(-60px,0)'; }
+      if (gone / all > 0.22) { melt = 1; tickOff('skate'); ice.style.opacity = 0; ice.style.pointerEvents = 'none'; skate.style.transform = 'translate(-60px,0)'; }
     }
   });
 
@@ -471,7 +495,7 @@
 
   /* skills: pinback buttons with physics */
   const box = $('.pinbox'); let grav = true; let pins = [];
-  $$('#tab-skills .badges').forEach((g, k) => $$('span', g).forEach((s, i) => { const e = el(`<div class="pin" style="--c:${(k ? [C.tan, C.brown, C.clay] : [C.teal, C.deep, '#4DB5AE'])[i % 3]}"><i>${s.dataset.i}</i><span></span></div>`); $('span', e).textContent = s.textContent; box.append(e); pins.push({ e, r: 39, x: 0, y: 0, vx: 0, vy: 0, a: rand(-20, 20), placed: false }); }));
+  $$('#tab-skills .badges').forEach((g, k, all) => $$('span', g).forEach((s, i) => { const e = el(`<div class="pin" style="--c:${(k === all.length - 1 ? [C.tan, C.brown, '#C07552'] : [C.teal, C.deep, '#2F8C86'])[i % 3]}"><i>${s.dataset.i}</i><span></span></div>`); $('span', e).textContent = s.textContent; box.append(e); pins.push({ e, r: 39, x: 0, y: 0, vx: 0, vy: 0, a: rand(-20, 20), placed: false }); }));
   pins.forEach((p) => {
     p.e.addEventListener('pointerdown', (e) => { p.held = at(box, e); p.e.setPointerCapture(e.pointerId); p.vx = p.vy = 0; p.e.style.zIndex = 2; });
     p.e.addEventListener('pointermove', (e) => { if (p.held) p.held = at(box, e); });
@@ -480,8 +504,8 @@
   $('[data-pins="shake"]').addEventListener('click', () => { pins.forEach((p) => { p.vx += rand(-700, 700); p.vy += rand(-900, -300); }); blip(200, 0.1); });
   $('[data-pins="grav"]').addEventListener('click', (e) => { grav = !grav; e.target.textContent = grav ? 'turn off gravity' : 'turn on gravity'; if (!grav) pins.forEach((p) => { p.vx += rand(-90, 90); p.vy += rand(-120, -20); }); });
   loop(box, (dt) => {
-    const w = box.clientWidth; const h = box.clientHeight;
-    pins.forEach((p, i) => { if (!p.placed) { p.placed = true; p.x = rand(45, w - 45); p.y = -30 - i * 42; } });
+    const w = box.clientWidth; const h = box.clientHeight; const pr = pins[0].e.offsetWidth / 2; pins.forEach((p) => { p.r = pr; });
+    pins.forEach((p, i) => { if (!p.placed) { p.placed = true; p.x = rand(45, w - 45); p.y = -30 - i * 26; } });
     pins.forEach((p) => {
       if (p.held) { p.vx = (p.held[0] - p.x) * 14; p.vy = (p.held[1] - p.y) * 14; } else if (grav) p.vy += 1300 * dt;
       p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.vx * dt * 1.2;
@@ -517,7 +541,7 @@
     'The Count of Monte Cristo': { sky: '#28505A', hint: 'dig (keep clicking the wall)', svg: L(0, `<circle cx="330" cy="60" r="26" fill="${C.butter}"/><path d="M0 150c40-14 70 14 110 0s70 14 110 0 70 14 110 0 70 14 110 0v70H0z" fill="${C.teal}"/><path d="M210 146l14-34h50l16 34z" fill="${C.brown}"/><path d="M248 112V52l36 44h-36" fill="${C.cream}" ${S}/>`) + L(1, `<g data-hit class="bricks">${many(28, (i) => { const y = Math.floor(i / 7); return `<rect x="${(i % 7) * 64 - (y % 2) * 14}" y="${18 + y * 50}" width="62" height="48" rx="5" fill="${['#A98B73', '#9A7C66', '#B59880'][i % 3]}" ${S}/>`; })}</g>`),
       act: (r, say) => { const b = $$('.bricks rect:not(.out)', r); if (!b.length) { $$('.bricks rect', r).forEach((x) => x.classList.remove('out')); say('back in the château d\'if. sorry.'); return; } b.sort(() => Math.random() - 0.5).slice(0, 4).forEach((x) => x.classList.add('out')); blip(130, 0.12, 0.06); const n = $$('.bricks rect:not(.out)', r).length; const yrs = 14 - n / 2; say(n ? `year ${yrs} of 14. scrape, scrape.` : 'free! time for approximately 1,000 pages of revenge.'); } },
     'Moby-Dick': { sky: '#B8DCDD', hint: 'find the whale. click the waves', svg: L(0, `<path d="M300 92h84l-14 26h-58z" fill="${C.brown}"/><path d="M340 92V26M340 32c26 10 26 40 0 52z" fill="${C.cream}" ${S}/>`) + `<g class="whale"><path d="M-46 40c0-40 24-52 50-52 30 0 46 20 46 52z" fill="#fff" ${S}/><circle cx="-24" cy="16" r="3.5" fill="${C.ink}"/><path d="M-38 28c10 6 20 6 28 2" fill="none" ${S}/><path d="M4-14c-2-18-16-22-22-16M4-14c2-18 16-22 22-16" fill="none" stroke="${C.teal}" stroke-width="4" stroke-linecap="round"/></g>` + many(3, (j) => L(j + 1, `<path d="M0 ${128 + j * 30}${many(8, () => 'q14-20 28 0t28 0')}V222H0z" fill="${[C.mint, '#55BDB8', C.teal][j]}" ${S}/>`)) + `<g class="spots">${many(6, (i) => `<rect data-hit data-n="${i}" x="${(i % 3) * 147}" y="${106 + Math.floor(i / 3) * 57}" width="146" height="57" fill="transparent"/>`)}</g>`,
-      act: (r, say, hit) => { if (r.spot === undefined) r.spot = Math.floor(rand(0, 6)); const k = +(hit.dataset.n || 0); const w = $('.whale', r); r.tries = (r.tries || 0) + 1; if (k === r.spot) { w.style.transform = `translate(${(k % 3) * 147 + 73}px,${96 + Math.floor(k / 3) * 44}px)`; w.classList.add('up'); blip(170, 0.5, 0.06); say(`thar she blows! found in ${r.tries} ${r.tries === 1 ? 'try' : 'tries'}. ahab took 135 chapters.`); r.tries = 0; r.spot = undefined; setTimeout(() => w.classList.remove('up'), 1900); } else { blip(260, 0.06); say((k % 3) === (r.spot % 3) ? 'very close. call me ishmael.' : r.spot % 3 < k % 3 ? 'just water. try further left.' : 'just water. try further right.'); } } },
+      act: (r, say, hit) => { if (r.spot === undefined) r.spot = Math.floor(rand(0, 6)); const k = +(hit.dataset.n || 0); const w = $('.whale', r); r.tries = (r.tries || 0) + 1; if (k === r.spot) { w.style.transform = `translate(${(k % 3) * 147 + 73}px,${96 + Math.floor(k / 3) * 44}px)`; w.classList.add('up'); tickOff('whale'); blip(170, 0.5, 0.06); say(`thar she blows! found in ${r.tries} ${r.tries === 1 ? 'try' : 'tries'}. ahab took 135 chapters.`); r.tries = 0; r.spot = undefined; setTimeout(() => w.classList.remove('up'), 1900); } else { blip(260, 0.06); say((k % 3) === (r.spot % 3) ? 'very close. call me ishmael.' : r.spot % 3 < k % 3 ? 'just water. try further left.' : 'just water. try further right.'); } } },
     'The Stepford Wives': { sky: '#F7DFD2', hint: 'one of them is glitching. which?', svg: L(0, many(4, (i) => `<path d="M${8 + i * 108} 100l50-34 50 34v114h-100z" fill="${i % 2 ? C.mint : C.cream}" ${S}/>`)) + L(1, many(6, (i) => `<g class="wife" data-hit data-n="${i}" transform="translate(${42 + i * 71} 132)"><path d="M-24 82c0-40 10-52 24-52s24 12 24 52z" fill="${[C.teal, C.butter, C.clay][i % 3]}" ${S}/><path d="M-11 82c0-22 2-34 11-34s11 12 11 34z" fill="#fff"/><circle r="24" fill="${C.brown}"/><circle r="17" cy="3" fill="#F6D5B8"/><g class="face"><circle cx="-6" cy="1" r="2" fill="${C.ink}"/><circle cx="6" cy="1" r="2" fill="${C.ink}"/><path d="M-7 9q7 6 14 0" fill="none" stroke="#B8402E" stroke-width="2.5" stroke-linecap="round"/></g></g>`)),
       init: (r) => { const f = $$('.face', r); f.forEach((x) => x.classList.remove('odd')); r.odd = Math.floor(rand(0, 6)); f[r.odd].classList.add('odd'); },
       act: (r, say, hit) => { const ok = +hit.dataset.n === r.odd; blip(ok ? 990 : 220, 0.15); r.wins = (r.wins || 0) + (ok ? 1 : 0); say(ok ? `caught her. she's been replaced. (${r.wins} so far)` : '"i just love my kitchen." wrong one, she\'s fine. probably.'); if (ok) BOOK['The Stepford Wives'].init(r); } },
@@ -564,7 +588,7 @@
     if (!changed) return;
     if (voice) { voice.o.frequency.setTargetAtTime(STR[p.s][1] * 2 ** (p.n / 12), voice.a.currentTime, fresh ? 0.001 : 0.025); voice.g.gain.setTargetAtTime(0.11, voice.a.currentTime, 0.05); }
     if (lesson < 0) { vsay.textContent = `♪ ${NAMES[(BASE[p.s] + p.n) % 12]}`; return; }
-    if (TUNE[lesson][0] === p.s && TUNE[lesson][1] === p.n) { lesson++; if (lesson === TUNE.length) { lesson = -1; vsay.textContent = 'bravo!! encore!!'; $('[data-v="learn"]').textContent = 'play it again'; roses = Array.from({ length: 22 }, () => ({ x: rand(0, fid.clientWidth), y: rand(-260, -10), v: rand(110, 220) })); } else goal(); }
+    if (TUNE[lesson][0] === p.s && TUNE[lesson][1] === p.n) { lesson++; if (lesson === TUNE.length) { lesson = -1; vsay.textContent = 'bravo!! encore!!'; tickOff('song'); $('[data-v="learn"]').textContent = 'play it again'; roses = Array.from({ length: 22 }, () => ({ x: rand(0, fid.clientWidth), y: rand(-260, -10), v: rand(110, 220) })); } else goal(); }
   };
   fid.addEventListener('pointerdown', (e) => { fid.setPointerCapture(e.pointerId); stopVoice(); startVoice(); bowTo(place(at(fid, e)), true); });
   fid.addEventListener('pointermove', (e) => { if (bow) bowTo(place(at(fid, e)), false); });
@@ -607,7 +631,7 @@
   loop(kcv, (dt, t) => {
     const { c, w, h } = fit(kcv);
     if (run && (runT -= dt) <= 0) {
-      runT = reduced ? 0.1 : 0.55; iter++; let mv = 0; const lab = sheep.map(near); flags = flags.map((f, i) => { const m = sheep.filter((_, j) => lab[j] === i); if (!m.length) return f; const n = { x: m.reduce((a, s) => a + s.x, 0) / m.length, y: m.reduce((a, s) => a + s.y, 0) / m.length }; mv += Math.sqrt(d2(n, f)); return n; }); if (mv < 0.0005 || iter > 40) { run = false; iter = -iter; }
+      runT = reduced ? 0.1 : 0.55; iter++; let mv = 0; const lab = sheep.map(near); flags = flags.map((f, i) => { const m = sheep.filter((_, j) => lab[j] === i); if (!m.length) return f; const n = { x: m.reduce((a, s) => a + s.x, 0) / m.length, y: m.reduce((a, s) => a + s.y, 0) / m.length }; mv += Math.sqrt(d2(n, f)); return n; }); if (mv < 0.0005 || iter > 40) { run = false; iter = -iter; tickOff('sheep'); }
     }
     const spread = sheep.reduce((a, s) => a + Math.sqrt(d2(s, flags[near(s)])), 0) / sheep.length; const msg = run ? `k = ${k} · round ${iter}` : iter < 0 ? `k = ${k} · settled in ${-iter} rounds ✿` : `k = ${k} · average walk ${(spread * 100).toFixed(0)} m`; if (kst.textContent !== msg) kst.textContent = msg;
     c.clearRect(0, 0, w, h); const q = 14; for (let x = 0; x < w; x += q) for (let y = 0; y < h; y += q) { c.fillStyle = WOOL[near({ x: (x + 7) / w, y: (y + 7) / h })]; c.globalAlpha = ((x + y) / q) % 2 ? 0.26 : 0.34; c.fillRect(x, y, q, q); } c.globalAlpha = 1;
@@ -639,11 +663,13 @@
   stuck.addEventListener('click', (e) => { if (stuck.children.length > 40) stuck.firstChild.remove(); const s = el(`<span>${chosen}</span>`); s.style.left = `${e.offsetX / stuck.clientWidth * 100}%`; s.style.top = `${e.offsetY / stuck.clientHeight * 100}%`; s.style.setProperty('--r', `${rand(-25, 25)}deg`); stuck.append(s); blip(rand(700, 1000), 0.05); });
 
   /* ================= STACK (pancakes) ================= */
+  // the top pancake seen from slightly above, with butter and syrup running down two sides
+  const TOP = `<svg class="topper" viewBox="0 0 340 128" aria-hidden="true"><ellipse cx="170" cy="36" rx="166" ry="31" fill="#E2A557" ${S}/><ellipse cx="170" cy="34" rx="148" ry="24" fill="#CF8A3F"/><path d="M62 32c14-19 74-20 112-19 46 0 100 5 108 20 5 9 1 15-3 21v36c0 12-17 12-17 0V68c0-7-10-8-11 0v12c0 10-15 10-15 0V64c-40 5-90 5-132 0v38c0 12-18 12-18 0V74c0-8-11-8-12-1v7c-1 9-14 8-14-1V52c-3-7-3-13 2-20z" fill="#8A4B22"/><path d="M84 30c14-8 40-10 62-10" fill="none" stroke="#B8763F" stroke-width="5" stroke-linecap="round"/><path d="M146 20l42-5 14 12-42 7z" fill="#FFF6C9" ${S}/><path d="M146 20v11l14 13V34zM160 34l42-7v10l-42 7z" fill="#F4D978" ${S}/></svg>`;
   const cakes = $('.cakes'); const layers = $$('.layer');
   const serve = (l) => { layers.forEach((x) => x.classList.toggle('served', x === l)); $$('button', cakes).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l.dataset.layer))); };
   layers.forEach((l, i) => {
-    const b = el(`<button type="button" class="cake" data-l="${l.dataset.layer}" style="--i:${i};--w:${[92, 98, 90, 100, 95][i]}%">${i ? '' : '<span class="butter" aria-hidden="true"></span>'}<span>${$('h3', l).textContent}</span></button>`);
-    b.addEventListener('click', () => { serve(l); b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip'); blip(300 + i * 70, 0.1); });
+    const b = el(`<button type="button" class="cake" data-l="${l.dataset.layer}" style="--i:${i};--w:${[93, 96, 94, 97, 95][i]}%;--x:${[0, 3, -3, 2, -1][i]}px">${i ? '' : TOP}<span>${$('h3', l).textContent}</span></button>`);
+    b.addEventListener('click', () => { serve(l); tickOff('flip'); b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip'); blip(300 + i * 70, 0.1); });
     cakes.append(b);
   });
   serve(layers[0]);
@@ -652,6 +678,8 @@
 
   /* ================= LANDING PAGE RECORDING (scroll scrubs the video) ================= */
   const reel = $('.reel-scroll'); const vid = $('video', reel); const drive = $('[data-reel]'); let driving = false; let cur = 0; let asked = false;
+  const CAPS = [[0, '1. It opens as a blueprint: lanes, curbs and crosswalks drawn to size.'], [0.18, '2. Scroll, and the real street spreads out from the middle of the drawing.'], [0.5, '3. The camera drops from the planner\'s view down to street level.'], [0.7, '4. The light turns green, and you drive through what you just built.'], [0.9, '5. The headline lands, and the rest of the site would start here.']];
+  const cap = $('.reel-cap'); let capN = -1;
   const loadReel = async () => { // whole file first, so every frame can be seeked to
     if (asked) return; asked = true;
     try { const r = await fetch('assets/streets.mp4'); if (!r.ok) throw new Error(r.status); vid.src = URL.createObjectURL(await r.blob()); } catch (err) { vid.src = 'assets/streets.mp4'; }
@@ -665,6 +693,8 @@
     const max = reel.scrollHeight - reel.clientHeight;
     if (driving) { pos = Math.min(max, pos + max * dt / 13); reel.scrollTop = pos; if (pos >= max) drv(false); }
     const g = max ? reel.scrollTop / max : 0; cur += (g - cur) * Math.min(1, dt * 9); $('.reel-bar i').style.width = `${g * 100}%`; $('.reel-hint').style.opacity = g > 0.02 ? 0 : 1;
+    const n = CAPS.filter((q) => cur >= q[0]).length - 1; if (n !== capN) { capN = n; cap.textContent = CAPS[Math.max(0, n)][1]; }
+    if (g > 0.97) tickOff('street');
     if (vid.readyState >= 1 && !vid.seeking) { const t = cur * (vid.duration - 0.05); if (Math.abs(t - vid.currentTime) > 0.02) vid.currentTime = t; }
   });
 
@@ -675,7 +705,7 @@
     projects: () => ({ rag: 'toy rule checker · the real one retrieves from ChromaDB and asks Gemini', devfest: 'random search under a budget constraint', capacity: 'greedy nearest-neighbor planner, replans on every click', florasense: 'canvas resampling, sharper by the second', mnist: 'k-means++ · 40 centroids × 196 px · trained on 8,000 MNIST digits · 78.6% on 2,000 it never saw', spooling: 'angular velocity, low-pass filtered into tension', optics: 'thin-lens ray transfer matrices · 14 rays traced per frame' }[loaded]),
     stack: () => 'DOM + CSS transforms',
     streets: () => `original: Three.js + custom GLSL shaders · here: H.264, frame ${Math.round((vid.currentTime || 0) * 24)}, scrubbed by scroll position`,
-    about: () => { const t = $('[role="tab"][aria-selected="true"]').id; return about.classList.contains('plain') ? 'just HTML' : { 't-me': `canvas compositing (destination-out) · skate speed ${Math.hypot(vx, vy).toFixed(0)} px/s`, 't-exp': `2D platformer physics · x ${me.x.toFixed(0)} · vy ${me.vy.toFixed(0)}`, 't-lead': 'sampling without replacement', 't-skills': `rigid-body circles · impulse collisions · ${pins.length * (pins.length - 1) / 2} pairs × 4 solver passes per frame` }[t]; },
+    about: () => { const t = $('[role="tab"][aria-selected="true"]').id; return $('.tabpanel:not([hidden])', about).classList.contains('plain') ? 'just HTML' : { 't-me': `canvas compositing (destination-out) · skate speed ${Math.hypot(vx, vy).toFixed(0)} px/s`, 't-exp': `2D platformer physics · x ${me.x.toFixed(0)} · vy ${me.vy.toFixed(0)}`, 't-lead': 'sampling without replacement', 't-skills': `rigid-body circles · impulse collisions · ${pins.length * (pins.length - 1) / 2} pairs × 4 solver passes per frame` }[t]; },
     books: () => 'inline SVG, staggered CSS transforms',
     violin: () => (bow ? `sawtooth ${(STR[bow.s][1] * 2 ** (bow.n / 12)).toFixed(1)} Hz + 5.6 Hz vibrato, two filters` : 'Web Audio · bowed: filtered sawtooth · plucked: Karplus-Strong'),
     kmeans: () => `k-means++ seeding, then Lloyd's algorithm · ${sheep.length} sheep × ${k} flags`,
